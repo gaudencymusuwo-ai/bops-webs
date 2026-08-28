@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ecovus | Admin Login</title>
+
+    <meta name="robots"
+          content="noindex, nofollow">
+
+    <link rel="icon"
+          href="images/favicon.png"
+          type="image/png">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        html,
+        body {
+
+            width: 100%;
+
+            min-height: 100%;
+
+        }
+
+
+        body {
+
+            font-family:
+                "DM Sans",
+                sans-serif;
+
+            background: #10231b;
+
+            color: #ffffff;
+
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .login-page {
+
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns:
+                1.15fr
+                0.85fr;
+
+        }
+
+
+        /* =====================================================
+           IMAGE SIDE
+        ===================================================== */
+
+        .login-visual {
+
+            position: relative;
+
+            min-height: 100vh;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    rgba(9,25,18,0.78),
+                    rgba(9,25,18,0.45)
+                ),
+
+                url("images/quote-hero.jpg")
+                center/cover no-repeat;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            padding: 70px;
+
+            overflow: hidden;
+
+        }
+
+
+        .login-visual::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    transparent 55%,
+                    rgba(216,180,90,0.12)
+                );
+
+            pointer-events: none;
+
+        }
+
+
+        .visual-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 600px;
+
+        }
+
+
+        .visual-kicker {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #d8b45a;
+
+            font-size: 0.8rem;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .visual-kicker::before {
+
+            content: "";
+
+            width: 38px;
+
+            height: 2px;
+
+            background: #d8b45a;
+
+        }
+
+
+        .visual-content h1 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                clamp(3rem, 5vw, 5rem);
+
+            line-height: 1.05;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .visual-content h1 span {
+
+            color: #d8b45a;
+
+        }
+
+
+        .visual-content p {
+
+            max-width: 540px;
+
+            color:
+                rgba(255,255,255,0.78);
+
+            line-height: 1.8;
+
+            font-size: 1rem;
+
+        }
+
+
+        /* =====================================================
+           LOGIN SIDE
+        ===================================================== */
+
+        .login-panel {
+
+            background: #f7f7f3;
+
+            color: #17231d;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 50px 35px;
+
+        }
+
+
+        .login-container {
+
+            width: 100%;
+
+            max-width: 430px;
+
+        }
+
+
+        /* =====================================================
+           LOGO
+        ===================================================== */
+
+        .login-logo {
+
+            text-align: center;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .login-logo img {
+
+            width: 170px;
+
+            max-height: 80px;
+
+            object-fit: contain;
+
+        }
+
+
+        /* =====================================================
+           HEADING
+        ===================================================== */
+
+        .login-heading {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .login-heading h2 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size: 2.3rem;
+
+            color: #10231b;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .login-heading p {
+
+            color: #737a75;
+
+            line-height: 1.6;
+
+            font-size: 0.9rem;
+
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .login-form {
+
+            background: #ffffff;
+
+            padding: 35px;
+
+            border-radius: 6px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.08);
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            color: #25342c;
+
+            font-size: 0.85rem;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            height: 52px;
+
+            border:
+                1px solid
+                #dfe2dc;
+
+            border-radius: 4px;
+
+            padding:
+                0
+                15px;
+
+            font-family: inherit;
+
+            font-size: 0.95rem;
+
+            color: #17231d;
+
+            background: #fafaf8;
+
+            outline: none;
+
+            transition: 0.25s ease;
+
+        }
+
+
+        .input-wrapper input:focus {
+
+            border-color: #d8b45a;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(216,180,90,0.12);
+
+        }
+
+
+        /* =====================================================
+           PASSWORD TOGGLE
+        ===================================================== */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 12px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            color: #69726c;
+
+            font-family: inherit;
+
+            font-size: 0.78rem;
+
+            font-weight: 700;
+
+        }
+
+
+        .password-toggle:hover {
+
+            color: #10231b;
+
+        }
+
+
+        /* =====================================================
+           REMEMBER
+        ===================================================== */
+
+        .login-options {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .remember {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #68706b;
+
+            font-size: 0.8rem;
+
+        }
+
+
+        .remember input {
+
+            accent-color: #10231b;
+
+        }
+
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 53px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background: #10231b;
+
+            color: #ffffff;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-weight: 800;
+
+            font-size: 0.95rem;
+
+            transition: 0.3s ease;
+
+        }
+
+
+        .login-button:hover {
+
+            background: #d8b45a;
+
+            color: #10231b;
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        .login-button.loading {
+
+            opacity: 0.7;
+
+            cursor: wait;
+
+            transform: none;
+
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .login-error {
+
+            display: none;
+
+            background: #fff0ef;
+
+            border:
+                1px solid
+                #efc1bd;
+
+            color: #8b352f;
+
+            padding:
+                12px
+                14px;
+
+            border-radius: 4px;
+
+            font-size: 0.82rem;
+
+            line-height: 1.5;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .login-error.show {
+
+            display: block;
+
+        }
+
+
+        /* =====================================================
+           SECURITY NOTE
+        ===================================================== */
+
+        .security-note {
+
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid
+                #eceeea;
+
+            color: #8a918c;
+
+            font-size: 0.72rem;
+
+            line-height: 1.6;
+
+            text-align: center;
+
+        }
+
+
+        /* =====================================================
+           BACK LINK
+        ===================================================== */
+
+        .back-link {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #68706b;
+
+            text-decoration: none;
+
+            font-size: 0.82rem;
+
+            font-weight: 600;
+
+        }
+
+
+        .back-link:hover {
+
+            color: #10231b;
+
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ===================================================== */
+
+        .login-container {
+
+            animation:
+                loginFade 0.8s ease both;
+
+        }
+
+
+        @keyframes loginFade {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .login-page {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .login-visual {
+
+                min-height: 330px;
+
+                padding:
+                    45px
+                    30px;
+
+                align-items: flex-end;
+
+            }
+
+
+            .visual-content h1 {
+
+                font-size: 3rem;
+
+            }
+
+
+            .login-panel {
+
+                min-height: auto;
+
+                padding:
+                    55px
+                    25px;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .login-visual {
+
+                min-height: 260px;
+
+                padding:
+                    35px
+                    22px;
+
+            }
+
+
+            .visual-content h1 {
+
+                font-size: 2.4rem;
+
+            }
+
+
+            .visual-content p {
+
+                display: none;
+
+            }
+
+
+            .login-panel {
+
+                padding:
+                    40px
+                    18px;
+
+            }
+
+
+            .login-form {
+
+                padding:
+                    25px
+                    20px;
+
+            }
+
+
+            .login-heading h2 {
+
+                font-size: 2rem;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-page">
+
+
+    <!-- =====================================================
+         VISUAL
+    ====================================================== -->
+
+    <section class="login-visual">
+
+
+        <div class="visual-content">
+
+
+            <div class="visual-kicker">
+
+                Ecovus Management
+
+            </div>
+
+
+            <h1>
+
+                Build.
+                <span>Develop.</span>
+                Create Value.
+
+            </h1>
+
+
+            <p>
+
+                Access the Ecovus lead management system
+                to review project enquiries and respond
+                to prospective clients.
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         LOGIN PANEL
+    ====================================================== -->
+
+    <section class="login-panel">
+
+
+        <div class="login-container">
+
+
+            <div class="login-logo">
+
+                <img
+                    src="images/logo.png"
+                    alt="Ecovus Logo">
+
+            </div>
+
+
+            <div class="login-heading">
+
+                <h2>
+                    Admin Login
+                </h2>
+
+                <p>
+
+                    Sign in to access the Ecovus enquiry
+                    management dashboard.
+
+                </p>
+
+            </div>
+
+
+            <form
+                class="login-form"
+                id="adminLoginForm">
+
+
+                <!-- ERROR -->
+
+                <div
+                    class="login-error"
+                    id="loginError">
+
+                </div>
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+
+                        Username
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            required>
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword">
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div class="login-options">
+
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe">
+
+                        Remember me
+
+                    </label>
+
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton">
+
+                    Sign In
+
+                </button>
+
+
+                <div class="security-note">
+
+                    This area is intended for authorised
+                    Ecovus personnel only.
+
+                </div>
+
+            </form>
+
+
+            <a
+                href="index.html"
+                class="back-link">
+
+                ← Return to Ecovus Website
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   ADMIN LOGIN
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+
+        const form =
+            document.getElementById(
+                "adminLoginForm"
+            );
+
+
+        const usernameInput =
+            document.getElementById(
+                "username"
+            );
+
+
+        const passwordInput =
+            document.getElementById(
+                "password"
+            );
+
+
+        const rememberMe =
+            document.getElementById(
+                "rememberMe"
+            );
+
+
+        const errorBox =
+            document.getElementById(
+                "loginError"
+            );
+
+
+        const loginButton =
+            document.getElementById(
+                "loginButton"
+            );
+
+
+        const togglePassword =
+            document.getElementById(
+                "togglePassword"
+            );
+
+
+        /* =====================================================
+           CHECK EXISTING SESSION
+        ===================================================== */
+
+        const alreadyLoggedIn =
+            sessionStorage.getItem(
+                "ecovusAdminAuthenticated"
+            );
+
+
+        if (alreadyLoggedIn === "true") {
+
+            window.location.href =
+                "admin.html";
+
+            return;
+
+        }
+
+
+        /* =====================================================
+           LOAD REMEMBERED USERNAME
+        ===================================================== */
+
+        const rememberedUsername =
+            localStorage.getItem(
+                "ecovusAdminUsername"
+            );
+
+
+        if (rememberedUsername) {
+
+            usernameInput.value =
+                rememberedUsername;
+
+            rememberMe.checked =
+                true;
+
+        }
+
+
+        /* =====================================================
+           PASSWORD VISIBILITY
+        ===================================================== */
+
+        togglePassword.addEventListener(
+            "click",
+            () => {
+
+                if (
+                    passwordInput.type ===
+                    "password"
+                ) {
+
+                    passwordInput.type =
+                        "text";
+
+                    togglePassword.textContent =
+                        "Hide";
+
+                }
+                else {
+
+                    passwordInput.type =
+                        "password";
+
+                    togglePassword.textContent =
+                        "Show";
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           LOGIN
+        ===================================================== */
+
+        form.addEventListener(
+            "submit",
+            event => {
+
+                event.preventDefault();
+
+
+                const username =
+                    usernameInput.value.trim();
+
+
+                const password =
+                    passwordInput.value;
+
+
+                errorBox.classList.remove(
+                    "show"
+                );
+
+
+                if (
+                    !username ||
+                    !password
+                ) {
+
+                    errorBox.textContent =
+                        "Please enter your username and password.";
+
+                    errorBox.classList.add(
+                        "show"
+                    );
+
+                    return;
+
+                }
+
+
+                /*
+                 * ------------------------------------------------
+                 * DEMO LOGIN
+                 * ------------------------------------------------
+                 *
+                 * These credentials are ONLY for local testing.
+                 *
+                 * Username:
+                 * ecovusadmin
+                 *
+                 * Password:
+                 * ChangeThis123!
+                 *
+                 * DO NOT use these credentials on a live website.
+                 * ------------------------------------------------
+                 */
+
+
+                const validUsername =
+                    "ecovusadmin";
+
+
+                const validPassword =
+                    "ChangeThis123!";
+
+
+                loginButton.classList.add(
+                    "loading"
+                );
+
+
+                loginButton.textContent =
+                    "Signing In...";
+
+
+                setTimeout(
+                    () => {
+
+
+                        if (
+                            username ===
+                                validUsername &&
+                            password ===
+                                validPassword
+                        ) {
+
+
+                            /*
+                             * Store authenticated
+                             * session.
+                             */
+
+                            sessionStorage.setItem(
+                                "ecovusAdminAuthenticated",
+                                "true"
+                            );
+
+
+                            /*
+                             * Remember username
+                             * only if requested.
+                             */
+
+                            if (
+                                rememberMe.checked
+                            ) {
+
+                                localStorage.setItem(
+                                    "ecovusAdminUsername",
+                                    username
+                                );
+
+                            }
+                            else {
+
+                                localStorage.removeItem(
+                                    "ecovusAdminUsername"
+                                );
+
+                            }
+
+
+                            /*
+                             * Redirect.
+                             */
+
+                            window.location.href =
+                                "admin.html";
+
+                        }
+                        else {
+
+
+                            loginButton.classList.remove(
+                                "loading"
+                            );
+
+
+                            loginButton.textContent =
+                                "Sign In";
+
+
+                            errorBox.textContent =
+                                "Incorrect username or password. Please try again.";
+
+
+                            errorBox.classList.add(
+                                "show"
+                            );
+
+
+                            passwordInput.value =
+                                "";
+
+                            passwordInput.focus();
+
+                        }
+
+                    },
+                    650
+                );
+
+            }
+        );
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

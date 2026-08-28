@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Property Development | Ecovus Zimbabwe</title>
+
+    <meta name="description"
+        content="Ecovus provides professional property development consultancy, site planning, investment support and development management services in Zimbabwe.">
+
+    <meta name="keywords"
+        content="property development Zimbabwe, property development Harare, real estate development Zimbabwe, property investment Zimbabwe, development consultancy Harare, Ecovus">
+
+    <meta name="author" content="Ecovus">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Property Development | Ecovus Zimbabwe">
+    <meta property="og:description"
+        content="Professional property development and investment consultancy services across Zimbabwe.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/property-development.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        /* =========================================================
+           PROPERTY DEVELOPMENT PAGE
+        ========================================================= */
+
+        .property-hero {
+            min-height: 90vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 20, 16, 0.92) 0%,
+                    rgba(8, 20, 16, 0.78) 45%,
+                    rgba(8, 20, 16, 0.35) 100%
+                ),
+                url("../images/property-development.jpg") center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .property-hero-content {
+            max-width: 800px;
+            padding: 120px 0 100px;
+            color: #fff;
+        }
+
+        .property-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            color: #d8b45a;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .property-label::before {
+            content: "";
+            width: 40px;
+            height: 2px;
+            background: #d8b45a;
+        }
+
+        .property-hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .property-hero h1 span {
+            color: #d8b45a;
+        }
+
+        .property-hero p {
+            max-width: 680px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.88);
+            margin-bottom: 35px;
+        }
+
+        .property-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .property-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 27px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .property-btn-primary {
+            background: #d8b45a;
+            color: #101b16;
+        }
+
+        .property-btn-primary:hover {
+            background: #fff;
+            transform: translateY(-3px);
+        }
+
+        .property-btn-outline {
+            border: 1px solid rgba(255,255,255,0.6);
+            color: #fff;
+        }
+
+        .property-btn-outline:hover {
+            background: #fff;
+            color: #101b16;
+            transform: translateY(-3px);
+        }
+
+        /* INTRO */
+
+        .property-intro {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .property-intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .property-intro-image {
+            position: relative;
+        }
+
+        .property-intro-image img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .property-image-badge {
+            position: absolute;
+            right: -25px;
+            bottom: 30px;
+            background: #10231b;
+            color: #fff;
+            padding: 25px 30px;
+            min-width: 190px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+        }
+
+        .property-image-badge strong {
+            display: block;
+            color: #d8b45a;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .section-kicker {
+            color: #9a7b2f;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .property-intro h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.2rem, 4vw, 3.8rem);
+            color: #10231b;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .property-intro p {
+            color: #626862;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        /* SERVICES */
+
+        .development-services {
+            padding: 100px 0;
+            background: #f5f4ef;
+        }
+
+        .section-heading {
+            max-width: 760px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+            color: #10231b;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            margin-bottom: 18px;
+        }
+
+        .section-heading p {
+            color: #676d68;
+            line-height: 1.8;
+        }
+
+        .development-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .development-card {
+            background: #fff;
+            padding: 38px 30px;
+            border: 1px solid #e5e5df;
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .development-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background: #d8b45a;
+            transition: 0.35s ease;
+        }
+
+        .development-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.09);
+        }
+
+        .development-card:hover::after {
+            width: 100%;
+        }
+
+        .development-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #10231b;
+            color: #d8b45a;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            border-radius: 50%;
+        }
+
+        .development-card h3 {
+            color: #10231b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .development-card p {
+            color: #6a706b;
+            line-height: 1.75;
+        }
+
+        /* INVESTMENT */
+
+        .investment-section {
+            padding: 110px 0;
+            background: #10231b;
+            color: #fff;
+        }
+
+        .investment-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .investment-content .section-kicker {
+            color: #d8b45a;
+        }
+
+        .investment-content h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.3rem, 4vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .investment-content > p {
+            color: rgba(255,255,255,0.75);
+            line-height: 1.85;
+            margin-bottom: 30px;
+        }
+
+        .investment-points {
+            display: grid;
+            gap: 18px;
+        }
+
+        .investment-point {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .investment-point-icon {
+            color: #d8b45a;
+            font-size: 1.1rem;
+            margin-top: 4px;
+        }
+
+        .investment-point h4 {
+            margin-bottom: 5px;
+        }
+
+        .investment-point p {
+            color: rgba(255,255,255,0.68);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .investment-image img {
+            width: 100%;
+            height: 560px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* DEVELOPMENT TYPES */
+
+        .development-types {
+            padding: 110px 0;
+            background: #fff;
+        }
+
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .type-card {
+            min-height: 390px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+        }
+
+        .type-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(5,16,12,0.92),
+                rgba(5,16,12,0.05)
+            );
+        }
+
+        .residential-card {
+            background-image: url("../images/residential-development.jpg");
+        }
+
+        .commercial-card {
+            background-image: url("../images/commercial-development.jpg");
+        }
+
+        .type-content {
+            position: relative;
+            z-index: 2;
+            padding: 35px;
+            color: #fff;
+        }
+
+        .type-content span {
+            color: #d8b45a;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .type-content h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 2rem;
+            margin: 8px 0 12px;
+        }
+
+        .type-content p {
+            color: rgba(255,255,255,0.82);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* PLANNING */
+
+        .planning-section {
+            padding: 100px 0;
+            background: #f5f4ef;
+        }
+
+        .planning-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .planning-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .planning-content h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            color: #10231b;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .planning-content > p {
+            color: #686e69;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .planning-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .planning-list-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-weight: 600;
+            color: #24342c;
+        }
+
+        .planning-list-item i {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #10231b;
+            color: #d8b45a;
+            font-size: 0.75rem;
+        }
+
+        /* PROCESS */
+
+        .process-section {
+            padding: 110px 0;
+            background: #fff;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .process-step {
+            position: relative;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .process-number {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #10231b;
+            color: #d8b45a;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .process-step h3 {
+            color: #10231b;
+            margin-bottom: 12px;
+        }
+
+        .process-step p {
+            color: #6b716c;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+
+        .property-cta {
+            padding: 100px 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(16,35,27,0.96),
+                    rgba(16,35,27,0.88)
+                ),
+                url("../images/property-cta.jpg") center/cover no-repeat;
+            text-align: center;
+            color: #fff;
+        }
+
+        .property-cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.4rem, 5vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .property-cta p {
+            max-width: 720px;
+            margin: 0 auto 35px;
+            color: rgba(255,255,255,0.78);
+            line-height: 1.8;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ebe5d;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 991px) {
+
+            .property-intro-grid,
+            .investment-grid,
+            .planning-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .development-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .property-image-badge {
+                right: 20px;
+            }
+
+            .investment-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .property-hero {
+                min-height: 80vh;
+            }
+
+            .property-hero-content {
+                padding: 100px 0 70px;
+            }
+
+            .property-hero h1 {
+                font-size: 3rem;
+            }
+
+            .property-hero p {
+                font-size: 1rem;
+            }
+
+            .property-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .property-btn {
+                width: 100%;
+            }
+
+            .property-intro,
+            .development-services,
+            .investment-section,
+            .development-types,
+            .planning-section,
+            .process-section,
+            .property-cta {
+                padding: 70px 0;
+            }
+
+            .development-grid,
+            .type-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .property-intro-image img,
+            .investment-image img,
+            .planning-image img {
+                height: 380px;
+            }
+
+            .property-image-badge {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                margin: -30px 20px 0;
+            }
+
+            .type-card {
+                min-height: 330px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header class="site-header">
+
+        <div class="container">
+
+            <div class="header-inner">
+
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Ecovus Logo">
+                </a>
+
+                <nav class="main-navigation">
+
+                    <a href="index.html">Home</a>
+
+                    <a href="about.html">About</a>
+
+                    <a href="services.html">Services</a>
+
+                    <a href="projects.html">Projects</a>
+
+                    <a href="property-development.html" class="active">
+                        Property Development
+                    </a>
+
+                    <a href="contact.html">Contact</a>
+
+                    <a href="quote.html" class="nav-cta">
+                        Request a Quote
+                    </a>
+
+                </nav>
+
+                <button class="menu-toggle" aria-label="Open navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+
+    <main>
+
+        <section class="property-hero">
+
+            <div class="container">
+
+                <div class="property-hero-content reveal">
+
+                    <div class="property-label">
+                        Property Development
+                    </div>
+
+                    <h1>
+                        Turning Land Into
+                        <span>Opportunity.</span>
+                    </h1>
+
+                    <p>
+                        From development strategy and site planning to investment
+                        support and project coordination, Ecovus helps transform
+                        property opportunities into well-planned, commercially
+                        viable developments.
+                    </p>
+
+                    <div class="property-buttons">
+
+                        <a href="quote.html" class="property-btn property-btn-primary">
+                            Discuss Your Development
+                        </a>
+
+                        <a href="#development-process"
+                            class="property-btn property-btn-outline">
+                            Explore Our Process
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             INTRODUCTION
+        ====================================================== -->
+
+        <section class="property-intro">
+
+            <div class="container">
+
+                <div class="property-intro-grid">
+
+                    <div class="property-intro-image reveal">
+
+                        <img
+                            src="images/property-consultation.jpg"
+                            alt="Property development consultation in Zimbabwe"
+                            loading="lazy">
+
+                        <div class="property-image-badge">
+                            <strong>Build With Purpose</strong>
+                            <span>Strategic property development support</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="property-intro-content reveal">
+
+                        <div class="section-kicker">
+                            Development Consultancy
+                        </div>
+
+                        <h2>
+                            Better decisions before the first brick is laid.
+                        </h2>
+
+                        <p>
+                            Property development requires more than a good piece
+                            of land. Successful developments depend on sound
+                            planning, market understanding, financial discipline,
+                            regulatory awareness and effective project execution.
+                        </p>
+
+                        <p>
+                            Ecovus provides development-focused consultancy to
+                            help landowners, investors and developers understand
+                            opportunities, evaluate options and establish a clear
+                            path from concept to development.
+                        </p>
+
+                        <p>
+                            Our Zimbabwe-focused approach is designed around
+                            practical development realities and long-term value
+                            creation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             DEVELOPMENT SERVICES
+        ====================================================== -->
+
+        <section class="development-services">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="section-kicker">
+                        What We Do
+                    </div>
+
+                    <h2>
+                        Property Development Expertise
+                    </h2>
+
+                    <p>
+                        We help clients navigate the important decisions that
+                        shape a development from its earliest concept through
+                        planning and implementation.
+                    </p>
+
+                </div>
+
+
+                <div class="development-grid">
+
+                    <article class="development-card reveal">
+
+                        <div class="development-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+
+                        <h3>
+                            Development Consultation
+                        </h3>
+
+                        <p>
+                            Professional guidance for landowners and investors
+                            evaluating development opportunities, project
+                            concepts and strategic options.
+                        </p>
+
+                    </article>
+
+
+                    <article class="development-card reveal">
+
+                        <div class="development-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+
+                        <h3>
+                            Investment Support
+                        </h3>
+
+                        <p>
+                            Development-focused insight to help investors
+                            understand opportunities, risks, project objectives
+                            and potential value creation.
+                        </p>
+
+                    </article>
+
+
+                    <article class="development-card reveal">
+
+                        <div class="development-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+
+                        <h3>
+                            Site & Development Planning
+                        </h3>
+
+                        <p>
+                            Strategic planning support to establish how a site
+                            can be developed efficiently, practically and in
+                            accordance with applicable requirements.
+                        </p>
+
+                    </article>
+
+
+                    <article class="development-card reveal">
+
+                        <div class="development-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+
+                        <h3>
+                            Development Strategy
+                        </h3>
+
+                        <p>
+                            We help define development objectives, priorities,
+                            phasing strategies and practical implementation
+                            pathways.
+                        </p>
+
+                    </article>
+
+
+                    <article class="development-card reveal">
+
+                        <div class="development-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+
+                        <h3>
+                            Project Coordination
+                        </h3>
+
+                        <p>
+                            Support in coordinating key development activities,
+                            professionals and project requirements throughout
+                            the development lifecycle.
+                        </p>
+
+                    </article>
+
+
+                    <article class="development-card reveal">
+
+                        <div class="development-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+
+                        <h3>
+                            Development Advisory
+                        </h3>
+
+                        <p>
+                            Practical advisory support for clients seeking to
+                            make informed decisions about property development
+                            and investment opportunities.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             INVESTMENT SECTION
+        ====================================================== -->
+
+        <section class="investment-section">
+
+            <div class="container">
+
+                <div class="investment-grid">
+
+                    <div class="investment-content reveal">
+
+                        <div class="section-kicker">
+                            Investment Perspective
+                        </div>
+
+                        <h2>
+                            Develop with value, not just vision.
+                        </h2>
+
+                        <p>
+                            A property development should have a clear purpose,
+                            realistic strategy and strong foundation for
+                            long-term value. Ecovus works with clients to
+                            approach development decisions from both a property
+                            and investment perspective.
+                        </p>
+
+                        <div class="investment-points">
+
+                            <div class="investment-point">
+
+                                <div class="investment-point-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+
+                                <div>
+                                    <h4>
+                                        Opportunity Assessment
+                                    </h4>
+
+                                    <p>
+                                        Understand the development potential
+                                        of a property before committing
+                                        significant resources.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="investment-point">
+
+                                <div class="investment-point-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+
+                                <div>
+                                    <h4>
+                                        Strategic Planning
+                                    </h4>
+
+                                    <p>
+                                        Establish a practical direction for
+                                        achieving the intended development
+                                        objectives.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="investment-point">
+
+                                <div class="investment-point-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+
+                                <div>
+                                    <h4>
+                                        Risk Awareness
+                                    </h4>
+
+                                    <p>
+                                        Identify important development
+                                        considerations before they become
+                                        costly obstacles.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="investment-point">
+
+                                <div class="investment-point-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+
+                                <div>
+                                    <h4>
+                                        Long-Term Value
+                                    </h4>
+
+                                    <p>
+                                        Keep development decisions aligned
+                                        with sustainable property value.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="investment-image reveal">
+
+                        <img
+                            src="images/property-investment.jpg"
+                            alt="Property investment and development"
+                            loading="lazy">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             RESIDENTIAL / COMMERCIAL
+        ====================================================== -->
+
+        <section class="development-types">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="section-kicker">
+                        Development Opportunities
+                    </div>
+
+                    <h2>
+                        Residential & Commercial Development
+                    </h2>
+
+                    <p>
+                        Whether developing homes, mixed-use environments or
+                        commercial property, every development requires a
+                        considered strategy from the outset.
+                    </p>
+
+                </div>
+
+
+                <div class="type-grid">
+
+                    <article class="type-card residential-card reveal">
+
+                        <div class="type-content">
+
+                            <span>
+                                Residential
+                            </span>
+
+                            <h3>
+                                Residential Development
+                            </h3>
+
+                            <p>
+                                Development planning and consultancy support
+                                for housing projects, residential land
+                                development and property opportunities.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="type-card commercial-card reveal">
+
+                        <div class="type-content">
+
+                            <span>
+                                Commercial
+                            </span>
+
+                            <h3>
+                                Commercial Development
+                            </h3>
+
+                            <p>
+                                Strategic support for commercial property
+                                concepts, investment projects and development
+                                opportunities.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SITE PLANNING
+        ====================================================== -->
+
+        <section class="planning-section">
+
+            <div class="container">
+
+                <div class="planning-grid">
+
+                    <div class="planning-image reveal">
+
+                        <img
+                            src="images/site-development-planning.jpg"
+                            alt="Site development planning"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="planning-content reveal">
+
+                        <div class="section-kicker">
+                            Site & Development Planning
+                        </div>
+
+                        <h2>
+                            Plan the site before developing the site.
+                        </h2>
+
+                        <p>
+                            Good development starts with understanding the land,
+                            its opportunities and its constraints. Our planning
+                            approach helps clients establish a clear development
+                            direction before major implementation decisions are
+                            made.
+                        </p>
+
+                        <div class="planning-list">
+
+                            <div class="planning-list-item">
+                                <i class="fas fa-check"></i>
+                                Site opportunity assessment
+                            </div>
+
+                            <div class="planning-list-item">
+                                <i class="fas fa-check"></i>
+                                Development concept planning
+                            </div>
+
+                            <div class="planning-list-item">
+                                <i class="fas fa-check"></i>
+                                Land-use considerations
+                            </div>
+
+                            <div class="planning-list-item">
+                                <i class="fas fa-check"></i>
+                                Development phasing
+                            </div>
+
+                            <div class="planning-list-item">
+                                <i class="fas fa-check"></i>
+                                Professional coordination
+                            </div>
+
+                            <div class="planning-list-item">
+                                <i class="fas fa-check"></i>
+                                Project implementation support
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             DEVELOPMENT PROCESS
+        ====================================================== -->
+
+        <section class="process-section"
+            id="development-process">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="section-kicker">
+                        Our Approach
+                    </div>
+
+                    <h2>
+                        From Opportunity to Development
+                    </h2>
+
+                    <p>
+                        A structured approach helps turn property opportunities
+                        into clear, actionable development strategies.
+                    </p>
+
+                </div>
+
+
+                <div class="process-grid">
+
+                    <div class="process-step reveal">
+
+                        <div class="process-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Discover
+                        </h3>
+
+                        <p>
+                            Understand the property, development objectives,
+                            investment goals and key requirements.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-step reveal">
+
+                        <div class="process-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Assess
+                        </h3>
+
+                        <p>
+                            Examine development opportunities, constraints,
+                            risks and strategic considerations.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-step reveal">
+
+                        <div class="process-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Plan
+                        </h3>
+
+                        <p>
+                            Establish a development strategy and practical
+                            pathway for moving the project forward.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-step reveal">
+
+                        <div class="process-number">
+                            04
+                        </div>
+
+                        <h3>
+                            Develop
+                        </h3>
+
+                        <p>
+                            Coordinate the next stages and support the project
+                            as it progresses toward implementation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             INVESTOR CTA
+        ====================================================== -->
+
+        <section class="property-cta">
+
+            <div class="container">
+
+                <div class="reveal">
+
+                    <div class="section-kicker">
+                        Start the Conversation
+                    </div>
+
+                    <h2>
+                        Have land. Have an idea.<br>
+                        Let's explore the opportunity.
+                    </h2>
+
+                    <p>
+                        Speak to Ecovus about your property development,
+                        investment opportunity or development concept.
+                        Let's establish the right strategy before you move
+                        forward.
+                    </p>
+
+                    <div class="property-buttons"
+                        style="justify-content:center;">
+
+                        <a href="quote.html"
+                            class="property-btn property-btn-primary">
+                            Request a Development Consultation
+                        </a>
+
+                        <a href="https://wa.me/263000000000"
+                            class="property-btn whatsapp-btn"
+                            target="_blank"
+                            rel="noopener">
+                            <i class="fab fa-whatsapp"></i>
+                            &nbsp; WhatsApp Ecovus
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <img
+                        src="images/logo.png"
+                        alt="Ecovus Logo"
+                        class="footer-logo">
+
+                    <p>
+                        Professional property, development and built-environment
+                        solutions focused on creating practical and sustainable
+                        value.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>
+                        Quick Links
+                    </h4>
+
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="property-development.html">
+                        Property Development
+                    </a>
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>
+                        Development
+                    </h4>
+
+                    <a href="#development-process">
+                        Development Process
+                    </a>
+
+                    <a href="quote.html">
+                        Request a Quote
+                    </a>
+
+                    <a href="contact.html">
+                        Contact Ecovus
+                    </a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>
+                        Zimbabwe
+                    </h4>
+
+                    <p>
+                        Property Development Consultancy
+                    </p>
+
+                    <p>
+                        Development Strategy
+                    </p>
+
+                    <p>
+                        Investment Support
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy;
+                    <span id="currentYear"></span>
+                    Ecovus. All Rights Reserved.
+                </p>
+
+                <p>
+                    Property Development & Built Environment Solutions
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         FLOATING WHATSAPP
+    ========================================================= -->
+
+    <a href="https://wa.me/263000000000"
+        class="floating-whatsapp"
+        target="_blank"
+        rel="noopener"
+        aria-label="Chat with Ecovus on WhatsApp">
+
+        <i class="fab fa-whatsapp"></i>
+
+    </a>
+
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js"
+        crossorigin="anonymous"></script>
+
+
+    <!-- Main JavaScript -->
+    <script src="js/script.js"></script>
+
+    <!-- Animation JavaScript -->
+    <script src="js/animations.js"></script>
+
+
+    <script>
+
+        /* =========================================================
+           CURRENT YEAR
+        ========================================================= */
+
+        const currentYear = document.getElementById("currentYear");
+
+        if (currentYear) {
+            currentYear.textContent = new Date().getFullYear();
+        }
+
+
+        /* =========================================================
+           MOBILE MENU
+        ========================================================= */
+
+        const menuToggle =
+            document.querySelector(".menu-toggle");
+
+        const navigation =
+            document.querySelector(".main-navigation");
+
+        if (menuToggle && navigation) {
+
+            menuToggle.addEventListener("click", () => {
+
+                navigation.classList.toggle("active");
+
+                menuToggle.classList.toggle("active");
+
+            });
+
+        }
+
+
+        /* =========================================================
+           REVEAL ANIMATIONS
+        ========================================================= */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        const revealObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+
+        revealElements.forEach(element => {
+
+            revealObserver.observe(element);
+
+        });
+
+
+        /* =========================================================
+           SMOOTH SCROLL
+        ========================================================= */
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+            anchor.addEventListener("click", function(event) {
+
+                const target =
+                    document.querySelector(this.getAttribute("href"));
+
+                if (target) {
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

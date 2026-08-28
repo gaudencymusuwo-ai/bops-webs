@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Request a Quote | Ecovus</title>
+
+    <meta
+        name="description"
+        content="Request a professional construction, renovation, property development or consultancy quotation from Ecovus Zimbabwe."
+    >
+
+    <meta
+        name="keywords"
+        content="Ecovus Zimbabwe, construction quote, property development Zimbabwe, renovation quote, building quote, construction consultancy"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/responsive.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           QUOTE PAGE
+        ===================================================== */
+
+        .quote-page {
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(10, 20, 15, 0.88),
+                    rgba(10, 20, 15, 0.92)
+                ),
+                url("images/quote-bg.jpg")
+                center / cover no-repeat;
+            padding: 120px 20px 80px;
+        }
+
+
+        .quote-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+
+        .quote-header {
+            text-align: center;
+            margin-bottom: 45px;
+            color: #fff;
+        }
+
+
+        .quote-header .eyebrow {
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #d5a84b;
+        }
+
+
+        .quote-header h1 {
+            margin: 0 0 15px;
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.05;
+        }
+
+
+        .quote-header p {
+            max-width: 720px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.78);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           FORM CARD
+        ===================================================== */
+
+        .quote-card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 22px;
+            padding: 45px;
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.25);
+        }
+
+
+        .quote-section-title {
+            margin-bottom: 25px;
+        }
+
+
+        .quote-section-title h2 {
+            margin: 0 0 8px;
+            font-size: 25px;
+            color: #152019;
+        }
+
+
+        .quote-section-title p {
+            margin: 0;
+            color: #68736c;
+        }
+
+
+        .quote-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: #26332b;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+
+        .required {
+            color: #c28b24;
+        }
+
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #d9dedb;
+            border-radius: 10px;
+            background: #fff;
+            padding: 14px 15px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #172119;
+            outline: none;
+            transition:
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+            box-sizing: border-box;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #c69a3a;
+            box-shadow:
+                0 0 0 4px rgba(198,154,58,0.12);
+        }
+
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+
+        .form-help {
+            margin-top: 7px;
+            font-size: 12px;
+            color: #7b847e;
+        }
+
+
+        /* =====================================================
+           SUBMIT AREA
+        ===================================================== */
+
+        .quote-submit-area {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e8e6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+
+        .privacy-note {
+            max-width: 550px;
+            color: #707a74;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        .submit-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 16px 30px;
+            background: #c69a3a;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            min-width: 190px;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
+        }
+
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 12px 25px rgba(198,154,58,0.28);
+        }
+
+
+        .submit-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+            transform: none;
+        }
+
+
+        /* =====================================================
+           FORM MESSAGE
+        ===================================================== */
+
+        .form-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        .form-message.show {
+            display: block;
+        }
+
+
+        .form-message.error {
+            background: #fff0f0;
+            border: 1px solid #f0caca;
+            color: #a12626;
+        }
+
+
+        .form-message.success {
+            background: #eefaf2;
+            border: 1px solid #c8e8d1;
+            color: #236b38;
+        }
+
+
+        /* =====================================================
+           SUCCESS SCREEN
+        ===================================================== */
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 55px 30px;
+        }
+
+
+        .success-screen.active {
+            display: block;
+            animation:
+                successFade 0.6s ease forwards;
+        }
+
+
+        @keyframes successFade {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #eaf8ee;
+            color: #238345;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+
+        .success-screen h2 {
+            margin: 0 0 12px;
+            font-size: 34px;
+            color: #152019;
+        }
+
+
+        .success-screen p {
+            max-width: 650px;
+            margin: 0 auto 15px;
+            color: #68736c;
+            line-height: 1.8;
+        }
+
+
+        .reference-box {
+            display: inline-block;
+            margin: 20px auto 25px;
+            padding: 14px 22px;
+            background: #f5f6f4;
+            border-radius: 10px;
+            color: #26332b;
+        }
+
+
+        .reference-box strong {
+            color: #a37822;
+        }
+
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 14px 24px;
+            border-radius: 10px;
+            background: #218c4b;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 10px 25px rgba(33,140,75,0.25);
+        }
+
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading-spinner {
+            display: none;
+            width: 17px;
+            height: 17px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation:
+                spin 0.7s linear infinite;
+        }
+
+
+        .submit-btn.loading
+        .loading-spinner {
+            display: inline-block;
+        }
+
+
+        .submit-btn.loading
+        .button-text {
+            display: none;
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 768px) {
+
+            .quote-page {
+                padding:
+                    100px
+                    15px
+                    60px;
+            }
+
+
+            .quote-card {
+                padding: 28px 20px;
+                border-radius: 16px;
+            }
+
+
+            .quote-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+
+            .quote-submit-area {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+
+            .submit-btn {
+                width: 100%;
+            }
+
+
+            .privacy-note {
+                max-width: none;
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .quote-header h1 {
+                font-size: 38px;
+            }
+
+
+            .quote-card {
+                padding: 22px 15px;
+            }
+
+
+            .success-screen {
+                padding:
+                    35px
+                    10px;
+            }
+
+
+            .success-screen h2 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ===================================================== -->
+
+    <header class="site-header">
+
+        <div class="container">
+
+            <a
+                href="index.html"
+                class="logo"
+            >
+                ECOVUS
+            </a>
+
+
+            <nav class="main-nav">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="services.html">
+                    Services
+                </a>
+
+                <a href="property-development.html">
+                    Property Development
+                </a>
+
+                <a
+                    href="quote.html"
+                    class="active"
+                >
+                    Request a Quote
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         QUOTE PAGE
+    ===================================================== -->
+
+    <main class="quote-page">
+
+        <div class="quote-container">
+
+
+            <!-- HEADER -->
+
+            <div class="quote-header">
+
+                <span class="eyebrow">
+                    ECOVUS
+                </span>
+
+                <h1>
+                    Request a Quote
+                </h1>
+
+                <p>
+                    Tell us about your project and our
+                    team will review your requirements
+                    and get back to you with the next
+                    steps.
+                </p>
+
+            </div>
+
+
+            <!-- CARD -->
+
+            <div class="quote-card">
+
+
+                <!-- =================================================
+                     FORM
+                ================================================= -->
+
+                <form
+                    id="quoteForm"
+                    novalidate
+                >
+
+                    <div class="quote-section-title">
+
+                        <h2>
+                            Project Information
+                        </h2>
+
+                        <p>
+                            Please provide as much
+                            information as possible.
+                        </p>
+
+                    </div>
+
+
+                    <div class="quote-grid">
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="form-group">
+
+                            <label for="fullName">
+                                Full Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Your full name"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- COMPANY -->
+
+                        <div class="form-group">
+
+                            <label for="company">
+                                Company / Organisation
+                            </label>
+
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                placeholder="Company name"
+                                autocomplete="organization"
+                            >
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                            >
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="+263 7X XXX XXXX"
+                                autocomplete="tel"
+                            >
+
+                            <span class="form-help">
+                                Provide an email or phone
+                                number so we can contact you.
+                            </span>
+
+                        </div>
+
+
+                        <!-- LOCATION -->
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                Project Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                placeholder="Harare, Zimbabwe"
+                            >
+
+                        </div>
+
+
+                        <!-- SERVICE -->
+
+                        <div class="form-group">
+
+                            <label for="service">
+                                Required Service
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="service"
+                                name="service"
+                                required
+                            >
+
+                                <option value="">
+                                    Select a service
+                                </option>
+
+                                <option value="Construction">
+                                    Construction
+                                </option>
+
+                                <option value="Renovations">
+                                    Renovations
+                                </option>
+
+                                <option value="Remodeling">
+                                    Remodeling
+                                </option>
+
+                                <option value="Building Materials">
+                                    Building Materials
+                                </option>
+
+                                <option value="Structural & Civils">
+                                    Structural & Civils
+                                </option>
+
+                                <option value="Project Management">
+                                    Project Management
+                                </option>
+
+                                <option value="Spatial Planning Consultancy">
+                                    Spatial Planning Consultancy
+                                </option>
+
+                                <option value="Property Development Consultancy">
+                                    Property Development Consultancy
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- PROJECT TYPE -->
+
+                        <div class="form-group">
+
+                            <label for="projectType">
+                                Project Type
+                            </label>
+
+                            <select
+                                id="projectType"
+                                name="projectType"
+                            >
+
+                                <option value="">
+                                    Select project type
+                                </option>
+
+                                <option value="Residential">
+                                    Residential
+                                </option>
+
+                                <option value="Commercial">
+                                    Commercial
+                                </option>
+
+                                <option value="Industrial">
+                                    Industrial
+                                </option>
+
+                                <option value="Mixed Use">
+                                    Mixed Use
+                                </option>
+
+                                <option value="Renovation">
+                                    Renovation
+                                </option>
+
+                                <option value="Infrastructure">
+                                    Infrastructure
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- BUDGET -->
+
+                        <div class="form-group">
+
+                            <label for="budget">
+                                Estimated Budget
+                            </label>
+
+                            <select
+                                id="budget"
+                                name="budget"
+                            >
+
+                                <option value="">
+                                    Select budget range
+                                </option>
+
+                                <option value="Under USD 10,000">
+                                    Under USD 10,000
+                                </option>
+
+                                <option value="USD 10,000 - 50,000">
+                                    USD 10,000 - 50,000
+                                </option>
+
+                                <option value="USD 50,000 - 100,000">
+                                    USD 50,000 - 100,000
+                                </option>
+
+                                <option value="USD 100,000 - 500,000">
+                                    USD 100,000 - 500,000
+                                </option>
+
+                                <option value="Above USD 500,000">
+                                    Above USD 500,000
+                                </option>
+
+                                <option value="Not Yet Determined">
+                                    Not Yet Determined
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- TIMELINE -->
+
+                        <div class="form-group">
+
+                            <label for="timeline">
+                                Expected Timeline
+                            </label>
+
+                            <select
+                                id="timeline"
+                                name="timeline"
+                            >
+
+                                <option value="">
+                                    Select timeline
+                                </option>
+
+                                <option value="Immediately">
+                                    Immediately
+                                </option>
+
+                                <option value="Within 1 Month">
+                                    Within 1 Month
+                                </option>
+
+                                <option value="1 - 3 Months">
+                                    1 - 3 Months
+                                </option>
+
+                                <option value="3 - 6 Months">
+                                    3 - 6 Months
+                                </option>
+
+                                <option value="6 - 12 Months">
+                                    6 - 12 Months
+                                </option>
+
+                                <option value="More than 12 Months">
+                                    More than 12 Months
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- CONTACT METHOD -->
+
+                        <div class="form-group">
+
+                            <label for="contactMethod">
+                                Preferred Contact Method
+                            </label>
+
+                            <select
+                                id="contactMethod"
+                                name="contactMethod"
+                            >
+
+                                <option value="">
+                                    Select contact method
+                                </option>
+
+                                <option value="Phone">
+                                    Phone
+                                </option>
+
+                                <option value="WhatsApp">
+                                    WhatsApp
+                                </option>
+
+                                <option value="Email">
+                                    Email
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group full">
+
+                            <label for="description">
+                                Tell Us About Your Project
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                placeholder="Describe your project, requirements, property, site or any other information that would help our team understand your needs."
+                            ></textarea>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div
+                        id="formMessage"
+                        class="form-message"
+                        role="alert"
+                    ></div>
+
+
+                    <!-- SUBMIT -->
+
+                    <div class="quote-submit-area">
+
+                        <div class="privacy-note">
+
+                            By submitting this enquiry,
+                            you agree that Ecovus may
+                            contact you regarding your
+                            project requirements.
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="submit-btn"
+                            id="submitBtn"
+                        >
+
+                            <span class="button-text">
+                                Submit Enquiry
+                            </span>
+
+                            <span
+                                class="loading-spinner"
+                            ></span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- =================================================
+                     SUCCESS SCREEN
+                ================================================= -->
+
+                <div
+                    id="successScreen"
+                    class="success-screen"
+                >
+
+                    <div class="success-icon">
+                        ✓
+                    </div>
+
+
+                    <h2>
+                        Enquiry Received
+                    </h2>
+
+
+                    <p>
+                        Thank you for contacting
+                        Ecovus. Your project enquiry
+                        has been successfully submitted
+                        to our team.
+                    </p>
+
+
+                    <div class="reference-box">
+
+                        Your Reference:
+
+                        <strong
+                            id="referenceNumber"
+                        >
+                            ECO-000000
+                        </strong>
+
+                    </div>
+
+
+                    <p>
+                        Please keep this reference
+                        number for future communication
+                        regarding your enquiry.
+                    </p>
+
+
+                    <a
+                        href="https://wa.me/?text=Hello%20Ecovus%2C%20I%20have%20submitted%20a%20project%20enquiry."
+                        target="_blank"
+                        rel="noopener"
+                        class="whatsapp-btn"
+                    >
+                        Continue on WhatsApp
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         QUOTE JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /*
+         * IMPORTANT
+         *
+         * During local development the backend runs on:
+         *
+         * http://localhost:5000
+         *
+         * When the website is deployed online, change this
+         * to your production API address.
+         */
+
+        const API_URL =
+            "http://localhost:5000";
+
+
+        const quoteForm =
+            document.getElementById(
+                "quoteForm"
+            );
+
+
+        const submitBtn =
+            document.getElementById(
+                "submitBtn"
+            );
+
+
+        const formMessage =
+            document.getElementById(
+                "formMessage"
+            );
+
+
+        const successScreen =
+            document.getElementById(
+                "successScreen"
+            );
+
+
+        const referenceNumber =
+            document.getElementById(
+                "referenceNumber"
+            );
+
+
+        /* =================================================
+           SHOW MESSAGE
+        ================================================= */
+
+        function showMessage(
+            message,
+            type
+        ) {
+
+            formMessage.textContent =
+                message;
+
+            formMessage.className =
+                "form-message show " +
+                type;
+
+        }
+
+
+        /* =================================================
+           HIDE MESSAGE
+        ================================================= */
+
+        function hideMessage() {
+
+            formMessage.textContent =
+                "";
+
+            formMessage.className =
+                "form-message";
+
+        }
+
+
+        /* =================================================
+           LOADING STATE
+        ================================================= */
+
+        function setLoading(
+            loading
+        ) {
+
+            if (loading) {
+
+                submitBtn.disabled =
+                    true;
+
+                submitBtn.classList.add(
+                    "loading"
+                );
+
+            } else {
+
+                submitBtn.disabled =
+                    false;
+
+                submitBtn.classList.remove(
+                    "loading"
+                );
+
+            }
+
+        }
+
+
+        /* =================================================
+           FORM SUBMISSION
+        ================================================= */
+
+        quoteForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                hideMessage();
+
+
+                /* -----------------------------------------
+                   GET FORM VALUES
+                ----------------------------------------- */
+
+                const fullName =
+                    document
+                        .getElementById(
+                            "fullName"
+                        )
+                        .value
+                        .trim();
+
+
+                const company =
+                    document
+                        .getElementById(
+                            "company"
+                        )
+                        .value
+                        .trim();
+
+
+                const email =
+                    document
+                        .getElementById(
+                            "email"
+                        )
+                        .value
+                        .trim();
+
+
+                const phone =
+                    document
+                        .getElementById(
+                            "phone"
+                        )
+                        .value
+                        .trim();
+
+
+                const location =
+                    document
+                        .getElementById(
+                            "location"
+                        )
+                        .value
+                        .trim();
+
+
+                const service =
+                    document
+                        .getElementById(
+                            "service"
+                        )
+                        .value;
+
+
+                const projectType =
+                    document
+                        .getElementById(
+                            "projectType"
+                        )
+                        .value;
+
+
+                const budget =
+                    document
+                        .getElementById(
+                            "budget"
+                        )
+                        .value;
+
+
+                const timeline =
+                    document
+                        .getElementById(
+                            "timeline"
+                        )
+                        .value;
+
+
+                const contactMethod =
+                    document
+                        .getElementById(
+                            "contactMethod"
+                        )
+                        .value;
+
+
+                const description =
+                    document
+                        .getElementById(
+                            "description"
+                        )
+                        .value
+                        .trim();
+
+
+                /* -----------------------------------------
+                   CLIENT-SIDE VALIDATION
+                ----------------------------------------- */
+
+                if (!fullName) {
+
+                    showMessage(
+                        "Please enter your full name.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (!email && !phone) {
+
+                    showMessage(
+                        "Please provide either your email address or phone number.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    email &&
+                    !isValidEmail(email)
+                ) {
+
+                    showMessage(
+                        "Please enter a valid email address.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (!service) {
+
+                    showMessage(
+                        "Please select the service you require.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                /* -----------------------------------------
+                   CREATE DATA OBJECT
+                ----------------------------------------- */
+
+                const leadData = {
+
+                    fullName:
+                        fullName,
+
+                    company:
+                        company,
+
+                    email:
+                        email,
+
+                    phone:
+                        phone,
+
+                    location:
+                        location,
+
+                    service:
+                        service,
+
+                    projectType:
+                        projectType,
+
+                    budget:
+                        budget,
+
+                    timeline:
+                        timeline,
+
+                    contactMethod:
+                        contactMethod,
+
+                    description:
+                        description
+
+                };
+
+
+                /* -----------------------------------------
+                   START LOADING
+                ----------------------------------------- */
+
+                setLoading(true);
+
+
+                try {
+
+                    /* -------------------------------------
+                       SEND TO ECOVUS BACKEND
+                    ------------------------------------- */
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/api/leads`,
+                            {
+
+                                method:
+                                    "POST",
+
+                                headers: {
+
+                                    "Content-Type":
+                                        "application/json"
+
+                                },
+
+                                body:
+                                    JSON.stringify(
+                                        leadData
+                                    )
+
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    /* -------------------------------------
+                       SERVER ERROR
+                    ------------------------------------- */
+
+                    if (
+                        !response.ok ||
+                        !result.success
+                    ) {
+
+                        throw new Error(
+                            result.message ||
+                            "Unable to submit your enquiry."
+                        );
+
+                    }
+
+
+                    /* -------------------------------------
+                       SUCCESS
+                    ------------------------------------- */
+
+                    referenceNumber.textContent =
+                        result.reference;
+
+
+                    quoteForm.style.display =
+                        "none";
+
+
+                    successScreen.classList.add(
+                        "active"
+                    );
+
+
+                    /* -------------------------------------
+                       SCROLL TO SUCCESS
+                    ------------------------------------- */
+
+                    successScreen.scrollIntoView({
+                        behavior:
+                            "smooth",
+                        block:
+                            "center"
+                    });
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Quote submission error:",
+                        error
+                    );
+
+
+                    showMessage(
+
+                        "We could not submit your enquiry right now. Please make sure the Ecovus server is running and try again.",
+
+                        "error"
+
+                    );
+
+                } finally {
+
+                    setLoading(false);
+
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           EMAIL VALIDATION
+        ================================================= */
+
+        function isValidEmail(
+            email
+        ) {
+
+            const pattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            return pattern.test(
+                email
+            );
+
+        }
+
+    </script>
+
+
+</body>
+</html>

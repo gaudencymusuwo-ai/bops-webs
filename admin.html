@@ -1,0 +1,5535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ecovus | Admin Dashboard</title>
+
+    <meta name="description"
+          content="Ecovus internal project enquiry and lead management dashboard.">
+
+    <meta name="robots"
+          content="noindex, nofollow">
+
+    <link rel="icon"
+          href="images/favicon.png"
+          type="image/png">
+
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body {
+
+            font-family:
+                "DM Sans",
+                Arial,
+                sans-serif;
+
+            background:
+                #f4f5f1;
+
+            color:
+                #17231d;
+
+            min-height:
+                100vh;
+
+        }
+
+
+        button,
+        input,
+        select,
+        textarea {
+
+            font-family: inherit;
+
+        }
+
+
+        button {
+
+            cursor: pointer;
+
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ====================================================== */
+
+        :root {
+
+            --green:
+                #10231b;
+
+            --green-light:
+                #1b382a;
+
+            --gold:
+                #d8b45a;
+
+            --cream:
+                #f7f7f3;
+
+            --white:
+                #ffffff;
+
+            --text:
+                #17231d;
+
+            --muted:
+                #737b75;
+
+            --border:
+                #e3e6e1;
+
+            --red:
+                #9c3e35;
+
+            --orange:
+                #b26a19;
+
+            --blue:
+                #315d83;
+
+            --shadow:
+                0 12px 40px rgba(0,0,0,0.06);
+
+        }
+
+
+        /* =====================================================
+           AUTHENTICATION PROTECTION
+        ====================================================== */
+
+        .auth-loading {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 999999;
+
+        }
+
+
+        .auth-loading-content {
+
+            text-align: center;
+
+        }
+
+
+        .auth-spinner {
+
+            width: 45px;
+
+            height: 45px;
+
+            border:
+                3px solid
+                rgba(255,255,255,0.2);
+
+            border-top-color:
+                var(--gold);
+
+            border-radius:
+                50%;
+
+            animation:
+                spin 0.8s linear infinite;
+
+            margin:
+                0 auto 20px;
+
+        }
+
+
+        @keyframes spin {
+
+            to {
+
+                transform:
+                    rotate(360deg);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           APP
+        ====================================================== */
+
+        .app {
+
+            display:
+                flex;
+
+            min-height:
+                100vh;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ====================================================== */
+
+        .sidebar {
+
+            width:
+                260px;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            position:
+                fixed;
+
+            top:
+                0;
+
+            left:
+                0;
+
+            bottom:
+                0;
+
+            z-index:
+                1000;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            transition:
+                transform 0.3s ease;
+
+        }
+
+
+        .sidebar-logo {
+
+            padding:
+                28px 25px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.1);
+
+        }
+
+
+        .sidebar-logo img {
+
+            width:
+                145px;
+
+            max-height:
+                65px;
+
+            object-fit:
+                contain;
+
+        }
+
+
+        .sidebar-label {
+
+            font-size:
+                0.68rem;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                1.5px;
+
+            color:
+                rgba(255,255,255,0.4);
+
+            padding:
+                25px 25px 10px;
+
+        }
+
+
+        .sidebar-nav {
+
+            padding:
+                0 12px;
+
+            overflow-y:
+                auto;
+
+        }
+
+
+        .sidebar-nav a {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            color:
+                rgba(255,255,255,0.7);
+
+            padding:
+                13px 14px;
+
+            border-radius:
+                5px;
+
+            margin-bottom:
+                4px;
+
+            font-size:
+                0.84rem;
+
+            font-weight:
+                600;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+
+            background:
+                rgba(255,255,255,0.09);
+
+            color:
+                white;
+
+        }
+
+
+        .sidebar-nav a.active {
+
+            border-left:
+                3px solid
+                var(--gold);
+
+        }
+
+
+        .nav-icon {
+
+            width:
+                22px;
+
+            text-align:
+                center;
+
+            font-size:
+                1rem;
+
+        }
+
+
+        .sidebar-bottom {
+
+            margin-top:
+                auto;
+
+            padding:
+                18px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.1);
+
+        }
+
+
+        .admin-user {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                11px;
+
+            margin-bottom:
+                14px;
+
+        }
+
+
+        .admin-avatar {
+
+            width:
+                40px;
+
+            height:
+                40px;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--gold);
+
+            color:
+                var(--green);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .admin-user strong {
+
+            display:
+                block;
+
+            font-size:
+                0.82rem;
+
+        }
+
+
+        .admin-user span {
+
+            display:
+                block;
+
+            font-size:
+                0.68rem;
+
+            color:
+                rgba(255,255,255,0.5);
+
+            margin-top:
+                3px;
+
+        }
+
+
+        .sidebar-logout {
+
+            width:
+                100%;
+
+            padding:
+                10px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+            background:
+                transparent;
+
+            color:
+                rgba(255,255,255,0.7);
+
+            border-radius:
+                4px;
+
+            font-size:
+                0.76rem;
+
+            font-weight:
+                700;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .sidebar-logout:hover {
+
+            background:
+                var(--red);
+
+            color:
+                white;
+
+            border-color:
+                var(--red);
+
+        }
+
+
+        /* =====================================================
+           MOBILE OVERLAY
+        ====================================================== */
+
+        .sidebar-overlay {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            background:
+                rgba(0,0,0,0.5);
+
+            z-index:
+                900;
+
+            display:
+                none;
+
+        }
+
+
+        .sidebar-overlay.active {
+
+            display:
+                block;
+
+        }
+
+
+        /* =====================================================
+           MAIN CONTENT
+        ====================================================== */
+
+        .main-content {
+
+            margin-left:
+                260px;
+
+            width:
+                calc(100% - 260px);
+
+            min-height:
+                100vh;
+
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ====================================================== */
+
+        .topbar {
+
+            height:
+                76px;
+
+            background:
+                white;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            padding:
+                0 30px;
+
+            position:
+                sticky;
+
+            top:
+                0;
+
+            z-index:
+                500;
+
+        }
+
+
+        .mobile-menu {
+
+            display:
+                none;
+
+            border:
+                none;
+
+            background:
+                transparent;
+
+            font-size:
+                1.5rem;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .topbar-title h2 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                1.45rem;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .topbar-title span {
+
+            display:
+                block;
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.7rem;
+
+            margin-top:
+                2px;
+
+        }
+
+
+        .topbar-actions {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+        }
+
+
+        .topbar-btn {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                7px;
+
+            padding:
+                10px 14px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                4px;
+
+            color:
+                var(--green);
+
+            background:
+                white;
+
+            font-size:
+                0.76rem;
+
+            font-weight:
+                700;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .topbar-btn:hover {
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            border-color:
+                var(--green);
+
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ====================================================== */
+
+        .content {
+
+            padding:
+                32px;
+
+        }
+
+
+        .page-heading {
+
+            display:
+                flex;
+
+            align-items:
+                flex-end;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .page-heading h1 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                clamp(
+                    2rem,
+                    4vw,
+                    2.7rem
+                );
+
+            color:
+                var(--green);
+
+            margin-bottom:
+                6px;
+
+        }
+
+
+        .page-heading p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.84rem;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        .new-lead-btn {
+
+            background:
+                var(--gold);
+
+            color:
+                var(--green);
+
+            padding:
+                12px 18px;
+
+            border:
+                none;
+
+            border-radius:
+                4px;
+
+            font-weight:
+                800;
+
+            font-size:
+                0.8rem;
+
+            white-space:
+                nowrap;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .new-lead-btn:hover {
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+        }
+
+
+        /* =====================================================
+           STATS
+        ====================================================== */
+
+        .stats-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(6, 1fr);
+
+            gap:
+                14px;
+
+            margin-bottom:
+                25px;
+
+        }
+
+
+        .stat-card {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                6px;
+
+            padding:
+                19px;
+
+            box-shadow:
+                var(--shadow);
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        .stat-card::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                65px;
+
+            height:
+                65px;
+
+            border-radius:
+                50%;
+
+            right:
+                -30px;
+
+            bottom:
+                -30px;
+
+            background:
+                rgba(216,180,90,0.08);
+
+        }
+
+
+        .stat-label {
+
+            display:
+                block;
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.64rem;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                0.8px;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .stat-value {
+
+            display:
+                block;
+
+            font-size:
+                1.65rem;
+
+            font-weight:
+                800;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .stat-description {
+
+            display:
+                block;
+
+            margin-top:
+                6px;
+
+            font-size:
+                0.65rem;
+
+            color:
+                #929993;
+
+        }
+
+
+        /* =====================================================
+           FILTER PANEL
+        ====================================================== */
+
+        .filter-panel {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                6px;
+
+            padding:
+                20px;
+
+            margin-bottom:
+                18px;
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .filter-header {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .filter-header h3 {
+
+            font-size:
+                0.9rem;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .reset-btn {
+
+            border:
+                none;
+
+            background:
+                transparent;
+
+            color:
+                var(--red);
+
+            font-size:
+                0.72rem;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .filter-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                2fr
+                1fr
+                1fr
+                1fr
+                auto;
+
+            gap:
+                10px;
+
+        }
+
+
+        .filter-field {
+
+            position:
+                relative;
+
+        }
+
+
+        .filter-field input,
+        .filter-field select {
+
+            width:
+                100%;
+
+            height:
+                45px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                4px;
+
+            padding:
+                0 12px;
+
+            background:
+                #fafaf8;
+
+            color:
+                var(--text);
+
+            outline:
+                none;
+
+            font-size:
+                0.76rem;
+
+        }
+
+
+        .filter-field input:focus,
+        .filter-field select:focus {
+
+            border-color:
+                var(--gold);
+
+            background:
+                white;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(216,180,90,0.1);
+
+        }
+
+
+        .export-btn {
+
+            height:
+                45px;
+
+            border:
+                none;
+
+            border-radius:
+                4px;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            padding:
+                0 16px;
+
+            font-size:
+                0.75rem;
+
+            font-weight:
+                800;
+
+            white-space:
+                nowrap;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .export-btn:hover {
+
+            background:
+                var(--gold);
+
+            color:
+                var(--green);
+
+        }
+
+
+        /* =====================================================
+           LEADS CARD
+        ====================================================== */
+
+        .leads-card {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                6px;
+
+            overflow:
+                hidden;
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .leads-header {
+
+            padding:
+                20px;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+        }
+
+
+        .leads-header h3 {
+
+            color:
+                var(--green);
+
+            font-size:
+                0.95rem;
+
+        }
+
+
+        .lead-count {
+
+            background:
+                #eef2ec;
+
+            color:
+                #315c42;
+
+            padding:
+                5px 9px;
+
+            border-radius:
+                20px;
+
+            font-size:
+                0.68rem;
+
+            font-weight:
+                800;
+
+        }
+
+
+        /* =====================================================
+           TABLE
+        ====================================================== */
+
+        .table-container {
+
+            overflow-x:
+                auto;
+
+        }
+
+
+        table {
+
+            width:
+                100%;
+
+            min-width:
+                1050px;
+
+            border-collapse:
+                collapse;
+
+        }
+
+
+        thead th {
+
+            background:
+                #f8f9f6;
+
+            color:
+                #707871;
+
+            font-size:
+                0.65rem;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                0.7px;
+
+            text-align:
+                left;
+
+            padding:
+                14px 16px;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        tbody td {
+
+            padding:
+                15px 16px;
+
+            border-top:
+                1px solid
+                #edf0eb;
+
+            vertical-align:
+                middle;
+
+            font-size:
+                0.78rem;
+
+        }
+
+
+        tbody tr {
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        tbody tr:hover {
+
+            background:
+                #fcfcfa;
+
+        }
+
+
+        .reference {
+
+            font-weight:
+                800;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .client-cell strong {
+
+            display:
+                block;
+
+            color:
+                var(--text);
+
+        }
+
+
+        .client-cell small {
+
+            display:
+                block;
+
+            color:
+                #969d98;
+
+            font-size:
+                0.66rem;
+
+            margin-top:
+                3px;
+
+        }
+
+
+        .service-badge {
+
+            display:
+                inline-block;
+
+            padding:
+                5px 9px;
+
+            background:
+                #edf3ee;
+
+            color:
+                #315c42;
+
+            border-radius:
+                20px;
+
+            font-size:
+                0.62rem;
+
+            font-weight:
+                700;
+
+            white-space:
+                nowrap;
+
+        }
+
+
+        /* =====================================================
+           STATUS
+        ====================================================== */
+
+        .status-select {
+
+            border:
+                none;
+
+            border-radius:
+                20px;
+
+            padding:
+                6px 9px;
+
+            font-size:
+                0.63rem;
+
+            font-weight:
+                800;
+
+            outline:
+                none;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .status-new {
+
+            background:
+                #eaf2fb;
+
+            color:
+                #315d83;
+
+        }
+
+
+        .status-contacted {
+
+            background:
+                #fff4dd;
+
+            color:
+                #8b641d;
+
+        }
+
+
+        .status-quoted {
+
+            background:
+                #eee8fb;
+
+            color:
+                #63449a;
+
+        }
+
+
+        .status-won {
+
+            background:
+                #e6f5ea;
+
+            color:
+                #27733e;
+
+        }
+
+
+        .status-lost {
+
+            background:
+                #fae8e6;
+
+            color:
+                #963d35;
+
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ====================================================== */
+
+        .row-actions {
+
+            display:
+                flex;
+
+            gap:
+                5px;
+
+        }
+
+
+        .row-action {
+
+            width:
+                32px;
+
+            height:
+                32px;
+
+            border:
+                none;
+
+            border-radius:
+                4px;
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            font-size:
+                0.75rem;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .view-action {
+
+            background:
+                #edf1ed;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .view-action:hover {
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+        }
+
+
+        .whatsapp-action {
+
+            background:
+                #e5f7eb;
+
+            color:
+                #18843b;
+
+        }
+
+
+        .whatsapp-action:hover {
+
+            background:
+                #25d366;
+
+            color:
+                white;
+
+        }
+
+
+        .delete-action {
+
+            background:
+                #fae8e6;
+
+            color:
+                var(--red);
+
+        }
+
+
+        .delete-action:hover {
+
+            background:
+                var(--red);
+
+            color:
+                white;
+
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ====================================================== */
+
+        .empty-state {
+
+            text-align:
+                center;
+
+            padding:
+                80px 25px;
+
+        }
+
+
+        .empty-icon {
+
+            width:
+                70px;
+
+            height:
+                70px;
+
+            border-radius:
+                50%;
+
+            background:
+                #eef1ec;
+
+            color:
+                var(--green);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            margin:
+                0 auto 18px;
+
+            font-size:
+                1.5rem;
+
+        }
+
+
+        .empty-state h3 {
+
+            color:
+                var(--green);
+
+            font-size:
+                1.1rem;
+
+            margin-bottom:
+                7px;
+
+        }
+
+
+        .empty-state p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                0.78rem;
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ====================================================== */
+
+        .modal {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            background:
+                rgba(8,18,13,0.78);
+
+            z-index:
+                9999;
+
+            display:
+                none;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                20px;
+
+            backdrop-filter:
+                blur(5px);
+
+        }
+
+
+        .modal.active {
+
+            display:
+                flex;
+
+            animation:
+                fadeIn 0.2s ease;
+
+        }
+
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        .modal-box {
+
+            width:
+                100%;
+
+            max-width:
+                850px;
+
+            max-height:
+                90vh;
+
+            overflow-y:
+                auto;
+
+            background:
+                white;
+
+            border-radius:
+                7px;
+
+            box-shadow:
+                0 30px 90px
+                rgba(0,0,0,0.3);
+
+        }
+
+
+        .modal-header {
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            padding:
+                22px 25px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+            position:
+                sticky;
+
+            top:
+                0;
+
+            z-index:
+                5;
+
+        }
+
+
+        .modal-header h2 {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                1.5rem;
+
+        }
+
+
+        .close-modal {
+
+            width:
+                35px;
+
+            height:
+                35px;
+
+            border:
+                none;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(255,255,255,0.1);
+
+            color:
+                white;
+
+            font-size:
+                1.3rem;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .close-modal:hover {
+
+            background:
+                var(--gold);
+
+            color:
+                var(--green);
+
+        }
+
+
+        .modal-content {
+
+            padding:
+                28px;
+
+        }
+
+
+        .detail-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap:
+                18px;
+
+        }
+
+
+        .detail {
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            padding-bottom:
+                14px;
+
+        }
+
+
+        .detail.full {
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .detail label {
+
+            display:
+                block;
+
+            color:
+                #858d87;
+
+            font-size:
+                0.63rem;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                0.7px;
+
+            margin-bottom:
+                5px;
+
+        }
+
+
+        .detail strong {
+
+            color:
+                var(--text);
+
+            font-size:
+                0.82rem;
+
+            line-height:
+                1.5;
+
+            word-break:
+                break-word;
+
+        }
+
+
+        .description {
+
+            background:
+                #f7f8f5;
+
+            border-radius:
+                4px;
+
+            padding:
+                15px;
+
+            color:
+                #59615b;
+
+            font-size:
+                0.78rem;
+
+            line-height:
+                1.7;
+
+            white-space:
+                pre-wrap;
+
+        }
+
+
+        /* =====================================================
+           NOTES
+        ====================================================== */
+
+        .notes-section {
+
+            margin-top:
+                25px;
+
+            padding-top:
+                22px;
+
+            border-top:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .notes-section h3 {
+
+            font-size:
+                0.85rem;
+
+            margin-bottom:
+                10px;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .notes-section textarea {
+
+            width:
+                100%;
+
+            min-height:
+                100px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                4px;
+
+            padding:
+                12px;
+
+            resize:
+                vertical;
+
+            outline:
+                none;
+
+            font-size:
+                0.78rem;
+
+            color:
+                var(--text);
+
+            background:
+                #fafaf8;
+
+        }
+
+
+        .notes-section textarea:focus {
+
+            border-color:
+                var(--gold);
+
+            background:
+                white;
+
+        }
+
+
+        .save-note-btn {
+
+            margin-top:
+                8px;
+
+            padding:
+                10px 15px;
+
+            border:
+                none;
+
+            border-radius:
+                4px;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            font-size:
+                0.72rem;
+
+            font-weight:
+                800;
+
+        }
+
+
+        /* =====================================================
+           MODAL ACTIONS
+        ====================================================== */
+
+        .modal-actions {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                8px;
+
+            margin-top:
+                25px;
+
+        }
+
+
+        .modal-btn {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                11px 16px;
+
+            border-radius:
+                4px;
+
+            font-size:
+                0.74rem;
+
+            font-weight:
+                800;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .modal-whatsapp {
+
+            background:
+                #25d366;
+
+            color:
+                white;
+
+        }
+
+
+        .modal-email {
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+        }
+
+
+        .modal-phone {
+
+            background:
+                #edf1ed;
+
+            color:
+                var(--green);
+
+        }
+
+
+        .modal-btn:hover {
+
+            transform:
+                translateY(-1px);
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ====================================================== */
+
+        .toast {
+
+            position:
+                fixed;
+
+            right:
+                25px;
+
+            bottom:
+                25px;
+
+            z-index:
+                99999;
+
+            background:
+                var(--green);
+
+            color:
+                white;
+
+            padding:
+                14px 18px;
+
+            border-radius:
+                5px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,0.2);
+
+            font-size:
+                0.76rem;
+
+            font-weight:
+                600;
+
+            transform:
+                translateY(120px);
+
+            opacity:
+                0;
+
+            transition:
+                0.3s ease;
+
+        }
+
+
+        .toast.show {
+
+            transform:
+                translateY(0);
+
+            opacity:
+                1;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1250px) {
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+            }
+
+
+            .filter-grid {
+
+                grid-template-columns:
+                    1fr
+                    1fr
+                    1fr;
+
+            }
+
+
+            .export-btn {
+
+                width:
+                    100%;
+
+            }
+
+        }
+
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+
+                transform:
+                    translateX(-100%);
+
+            }
+
+
+            .sidebar.active {
+
+                transform:
+                    translateX(0);
+
+            }
+
+
+            .main-content {
+
+                margin-left:
+                    0;
+
+                width:
+                    100%;
+
+            }
+
+
+            .mobile-menu {
+
+                display:
+                    block;
+
+            }
+
+
+            .topbar {
+
+                padding:
+                    0 20px;
+
+            }
+
+
+            .content {
+
+                padding:
+                    25px 20px;
+
+            }
+
+
+            .page-heading {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .filter-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .topbar {
+
+                height:
+                    68px;
+
+            }
+
+
+            .topbar-title h2 {
+
+                font-size:
+                    1.15rem;
+
+            }
+
+
+            .topbar-title span {
+
+                display:
+                    none;
+
+            }
+
+
+            .topbar-actions {
+
+                display:
+                    none;
+
+            }
+
+
+            .content {
+
+                padding:
+                    20px 15px;
+
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                gap:
+                    10px;
+
+            }
+
+
+            .stat-card {
+
+                padding:
+                    15px;
+
+            }
+
+
+            .stat-value {
+
+                font-size:
+                    1.35rem;
+
+            }
+
+
+            .filter-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .filter-panel {
+
+                padding:
+                    15px;
+
+            }
+
+
+            .detail-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .detail.full {
+
+                grid-column:
+                    auto;
+
+            }
+
+
+            .modal-content {
+
+                padding:
+                    20px;
+
+            }
+
+
+            .modal-actions {
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .modal-btn {
+
+                width:
+                    100%;
+
+            }
+
+
+            .toast {
+
+                left:
+                    15px;
+
+                right:
+                    15px;
+
+                bottom:
+                    15px;
+
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            .stats-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     AUTH LOADING
+========================================================== -->
+
+<div
+    class="auth-loading"
+    id="authLoading">
+
+    <div class="auth-loading-content">
+
+        <div class="auth-spinner"></div>
+
+        <p>
+            Verifying administrator session...
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SIDEBAR OVERLAY
+========================================================== -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay">
+</div>
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================== -->
+
+<div
+    class="app"
+    id="app"
+    style="display:none;">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <img
+                src="images/logo.png"
+                alt="Ecovus">
+
+        </div>
+
+
+        <div class="sidebar-label">
+
+            Dashboard
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="#dashboard"
+                class="active">
+
+                <span class="nav-icon">
+                    ▦
+                </span>
+
+                Overview
+
+            </a>
+
+
+            <a
+                href="#leads">
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
+                All Enquiries
+
+            </a>
+
+
+            <a
+                href="#new-leads">
+
+                <span class="nav-icon">
+                    +
+                </span>
+
+                New Leads
+
+            </a>
+
+
+            <a
+                href="quote.html">
+
+                <span class="nav-icon">
+                    ✎
+                </span>
+
+                Request a Quote
+
+            </a>
+
+
+            <a
+                href="index.html"
+                target="_blank">
+
+                <span class="nav-icon">
+                    ↗
+                </span>
+
+                View Website
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <div class="admin-user">
+
+                <div class="admin-avatar">
+
+                    E
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Ecovus Admin
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="sidebar-logout"
+                id="sidebarLogout">
+
+                Logout
+
+            </button>
+
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <div class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div
+                style="display:flex;align-items:center;gap:12px;">
+
+
+                <button
+                    type="button"
+                    class="mobile-menu"
+                    id="mobileMenu">
+
+                    ☰
+
+                </button>
+
+
+                <div class="topbar-title">
+
+                    <h2>
+                        Ecovus Admin
+                    </h2>
+
+                    <span>
+                        Property Development & Built Environment
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+
+                <a
+                    href="quote.html"
+                    class="topbar-btn">
+
+                    + New Enquiry
+
+                </a>
+
+
+                <a
+                    href="index.html"
+                    target="_blank"
+                    class="topbar-btn">
+
+                    View Website ↗
+
+                </a>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <main class="content"
+              id="dashboard">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <h1>
+                        Lead Dashboard
+                    </h1>
+
+                    <p>
+                        Monitor, manage and convert project
+                        enquiries received by Ecovus.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="new-lead-btn"
+                    id="newLeadButton">
+
+                    + Add New Lead
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <section
+                class="stats-grid"
+                id="statistics">
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Total Leads
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="totalLeads">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        All enquiries
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        New
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="newLeads">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Awaiting contact
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Contacted
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="contactedLeads">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Client contacted
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Quoted
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="quotedLeads">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Proposal stage
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Won
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="wonLeads">
+                        0
+                    </strong>
+
+                    <span class="stat-description">
+                        Converted projects
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Conversion
+                    </span>
+
+                    <strong
+                        class="stat-value"
+                        id="conversionRate">
+                        0%
+                    </strong>
+
+                    <span class="stat-description">
+                        Lead conversion rate
+                    </span>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =================================================
+                 FILTERS
+            ================================================== -->
+
+            <section class="filter-panel"
+                     id="leads">
+
+
+                <div class="filter-header">
+
+                    <h3>
+                        Search & Filter Leads
+                    </h3>
+
+
+                    <button
+                        type="button"
+                        class="reset-btn"
+                        id="resetFilters">
+
+                        Reset Filters
+
+                    </button>
+
+                </div>
+
+
+                <div class="filter-grid">
+
+
+                    <div class="filter-field">
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search name, reference, email, phone, location...">
+
+                    </div>
+
+
+                    <div class="filter-field">
+
+                        <select
+                            id="serviceFilter">
+
+                            <option value="">
+                                All Services
+                            </option>
+
+                            <option value="Design & Construction">
+                                Design & Construction
+                            </option>
+
+                            <option value="Renovations">
+                                Renovations
+                            </option>
+
+                            <option value="Remodeling">
+                                Remodeling
+                            </option>
+
+                            <option value="Building Materials">
+                                Building Materials
+                            </option>
+
+                            <option value="Structural & Civils">
+                                Structural & Civils
+                            </option>
+
+                            <option value="Project Management">
+                                Project Management
+                            </option>
+
+                            <option value="Spatial Planning Consultancy">
+                                Spatial Planning Consultancy
+                            </option>
+
+                            <option value="Property Development Consultancy">
+                                Property Development Consultancy
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="filter-field">
+
+                        <select
+                            id="statusFilter">
+
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="New">
+                                New
+                            </option>
+
+                            <option value="Contacted">
+                                Contacted
+                            </option>
+
+                            <option value="Quoted">
+                                Quoted
+                            </option>
+
+                            <option value="Won">
+                                Won
+                            </option>
+
+                            <option value="Lost">
+                                Lost
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="filter-field">
+
+                        <input
+                            type="date"
+                            id="dateFilter">
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="export-btn"
+                        id="exportCSV">
+
+                        Export CSV
+
+                    </button>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 LEADS TABLE
+            ================================================== -->
+
+            <section
+                class="leads-card"
+                id="new-leads">
+
+
+                <div class="leads-header">
+
+                    <h3>
+                        Project Enquiries
+                    </h3>
+
+
+                    <span
+                        class="lead-count"
+                        id="visibleLeadCount">
+
+                        0 Leads
+
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="table-container"
+                    id="tableContainer">
+
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Reference
+                                </th>
+
+                                <th>
+                                    Client
+                                </th>
+
+                                <th>
+                                    Service
+                                </th>
+
+                                <th>
+                                    Project
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="leadTableBody">
+
+                        </tbody>
+
+                    </table>
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div
+                        class="empty-state"
+                        id="emptyState">
+
+                        <div class="empty-icon">
+
+                            ✓
+
+                        </div>
+
+                        <h3>
+                            No enquiries found
+                        </h3>
+
+                        <p>
+                            New enquiries submitted through
+                            the Ecovus quote form will appear here.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     LEAD DETAILS MODAL
+========================================================== -->
+
+<div
+    class="modal"
+    id="leadModal">
+
+
+    <div class="modal-box">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Lead Details
+            </h2>
+
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeModal">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-content"
+            id="modalContent">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+
+    Saved successfully.
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+<script>
+
+/* =========================================================
+   AUTHENTICATION
+========================================================= */
+
+(function () {
+
+
+    const authenticated =
+        sessionStorage.getItem(
+            "ecovusAdminAuthenticated"
+        );
+
+
+    if (
+        authenticated !==
+        "true"
+    ) {
+
+        window.location.replace(
+            "admin-login.html"
+        );
+
+        return;
+
+    }
+
+
+    const authLoading =
+        document.getElementById(
+            "authLoading"
+        );
+
+
+    const app =
+        document.getElementById(
+            "app"
+        );
+
+
+    setTimeout(
+        () => {
+
+            if (authLoading) {
+
+                authLoading.style.display =
+                    "none";
+
+            }
+
+
+            if (app) {
+
+                app.style.display =
+                    "flex";
+
+            }
+
+        },
+        350
+    );
+
+
+})();
+
+
+/* =========================================================
+   APPLICATION
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* =====================================================
+           ELEMENTS
+        ===================================================== */
+
+        const tableBody =
+            document.getElementById(
+                "leadTableBody"
+            );
+
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+
+        const searchInput =
+            document.getElementById(
+                "searchInput"
+            );
+
+
+        const serviceFilter =
+            document.getElementById(
+                "serviceFilter"
+            );
+
+
+        const statusFilter =
+            document.getElementById(
+                "statusFilter"
+            );
+
+
+        const dateFilter =
+            document.getElementById(
+                "dateFilter"
+            );
+
+
+        const resetFilters =
+            document.getElementById(
+                "resetFilters"
+            );
+
+
+        const exportCSV =
+            document.getElementById(
+                "exportCSV"
+            );
+
+
+        const leadModal =
+            document.getElementById(
+                "leadModal"
+            );
+
+
+        const closeModal =
+            document.getElementById(
+                "closeModal"
+            );
+
+
+        const modalContent =
+            document.getElementById(
+                "modalContent"
+            );
+
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        const mobileMenu =
+            document.getElementById(
+                "mobileMenu"
+            );
+
+
+        const sidebar =
+            document.getElementById(
+                "sidebar"
+            );
+
+
+        const sidebarOverlay =
+            document.getElementById(
+                "sidebarOverlay"
+            );
+
+
+        const sidebarLogout =
+            document.getElementById(
+                "sidebarLogout"
+            );
+
+
+        const newLeadButton =
+            document.getElementById(
+                "newLeadButton"
+            );
+
+
+        const visibleLeadCount =
+            document.getElementById(
+                "visibleLeadCount"
+            );
+
+
+        /* =====================================================
+           STORAGE
+        ===================================================== */
+
+        function getLeads() {
+
+            try {
+
+                const data =
+                    localStorage.getItem(
+                        "ecovusEnquiries"
+                    );
+
+
+                if (!data) {
+
+                    return [];
+
+                }
+
+
+                const parsed =
+                    JSON.parse(
+                        data
+                    );
+
+
+                if (
+                    !Array.isArray(
+                        parsed
+                    )
+                ) {
+
+                    return [];
+
+                }
+
+
+                return parsed;
+
+            }
+            catch (error) {
+
+                console.error(
+                    "Lead storage error:",
+                    error
+                );
+
+                return [];
+
+            }
+
+        }
+
+
+        function saveLeads(
+            leads
+        ) {
+
+            localStorage.setItem(
+                "ecovusEnquiries",
+                JSON.stringify(
+                    leads
+                )
+            );
+
+        }
+
+
+        /* =====================================================
+           ESCAPE HTML
+        ===================================================== */
+
+        function escapeHTML(
+            value
+        ) {
+
+            return String(
+                value ?? ""
+            )
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+            .replace(
+                /</g,
+                "&lt;"
+            )
+            .replace(
+                />/g,
+                "&gt;"
+            )
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        let toastTimer;
+
+
+        function showToast(
+            message
+        ) {
+
+            toast.textContent =
+                message;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            clearTimeout(
+                toastTimer
+            );
+
+
+            toastTimer =
+                setTimeout(
+                    () => {
+
+                        toast.classList.remove(
+                            "show"
+                        );
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =====================================================
+           STATUS CLASS
+        ===================================================== */
+
+        function getStatusClass(
+            status
+        ) {
+
+            switch (
+                String(
+                    status ||
+                    "New"
+                )
+                .toLowerCase()
+            ) {
+
+                case "contacted":
+
+                    return "status-contacted";
+
+                case "quoted":
+
+                    return "status-quoted";
+
+                case "won":
+
+                    return "status-won";
+
+                case "lost":
+
+                    return "status-lost";
+
+                default:
+
+                    return "status-new";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           UPDATE STATISTICS
+        ===================================================== */
+
+        function updateStatistics(
+            leads
+        ) {
+
+
+            const total =
+                leads.length;
+
+
+            const newCount =
+                leads.filter(
+                    lead =>
+                        (
+                            lead.status ||
+                            "New"
+                        ) === "New"
+                ).length;
+
+
+            const contacted =
+                leads.filter(
+                    lead =>
+                        lead.status ===
+                        "Contacted"
+                ).length;
+
+
+            const quoted =
+                leads.filter(
+                    lead =>
+                        lead.status ===
+                        "Quoted"
+                ).length;
+
+
+            const won =
+                leads.filter(
+                    lead =>
+                        lead.status ===
+                        "Won"
+                ).length;
+
+
+            const conversion =
+                total > 0
+
+                    ?
+
+                Math.round(
+                    (
+                        won /
+                        total
+                    ) * 100
+                )
+
+                    :
+
+                0;
+
+
+            document.getElementById(
+                "totalLeads"
+            ).textContent =
+                total;
+
+
+            document.getElementById(
+                "newLeads"
+            ).textContent =
+                newCount;
+
+
+            document.getElementById(
+                "contactedLeads"
+            ).textContent =
+                contacted;
+
+
+            document.getElementById(
+                "quotedLeads"
+            ).textContent =
+                quoted;
+
+
+            document.getElementById(
+                "wonLeads"
+            ).textContent =
+                won;
+
+
+            document.getElementById(
+                "conversionRate"
+            ).textContent =
+                conversion + "%";
+
+        }
+
+
+        /* =====================================================
+           FILTER LEADS
+        ===================================================== */
+
+        function getFilteredLeads() {
+
+
+            const leads =
+                getLeads();
+
+
+            const search =
+                searchInput.value
+                    .trim()
+                    .toLowerCase();
+
+
+            const service =
+                serviceFilter.value;
+
+
+            const status =
+                statusFilter.value;
+
+
+            const date =
+                dateFilter.value;
+
+
+            return leads.filter(
+                lead => {
+
+
+                    const searchable = `
+
+                        ${lead.reference || ""}
+
+                        ${lead.fullName || ""}
+
+                        ${lead.name || ""}
+
+                        ${lead.email || ""}
+
+                        ${lead.phone || ""}
+
+                        ${lead.company || ""}
+
+                        ${lead.location || ""}
+
+                        ${lead.projectType || ""}
+
+                        ${lead.service || ""}
+
+                        ${lead.description || ""}
+
+                    `.toLowerCase();
+
+
+                    const searchMatch =
+
+                        !search ||
+
+                        searchable.includes(
+                            search
+                        );
+
+
+                    const serviceMatch =
+
+                        !service ||
+
+                        lead.service ===
+                        service;
+
+
+                    const leadStatus =
+                        lead.status ||
+                        "New";
+
+
+                    const statusMatch =
+
+                        !status ||
+
+                        leadStatus ===
+                        status;
+
+
+                    let dateMatch =
+                        true;
+
+
+                    if (date) {
+
+                        const leadDate =
+                            lead.date ||
+                            lead.createdAt ||
+                            "";
+
+
+                        dateMatch =
+                            leadDate
+                                .toString()
+                                .startsWith(
+                                    date
+                                );
+
+                    }
+
+
+                    return (
+
+                        searchMatch &&
+
+                        serviceMatch &&
+
+                        statusMatch &&
+
+                        dateMatch
+
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           RENDER TABLE
+        ===================================================== */
+
+        function renderLeads() {
+
+
+            const leads =
+                getLeads();
+
+
+            const filtered =
+                getFilteredLeads();
+
+
+            updateStatistics(
+                leads
+            );
+
+
+            visibleLeadCount.textContent =
+                `${filtered.length} ${
+                    filtered.length === 1
+                        ? "Lead"
+                        : "Leads"
+                }`;
+
+
+            tableBody.innerHTML =
+                "";
+
+
+            if (
+                filtered.length === 0
+            ) {
+
+                emptyState.style.display =
+                    "block";
+
+                return;
+
+            }
+
+
+            emptyState.style.display =
+                "none";
+
+
+            /*
+             * Display newest first.
+             */
+
+            const sorted =
+                filtered
+                    .map(
+                        lead => ({
+                            lead,
+                            originalIndex:
+                                leads.indexOf(
+                                    lead
+                                )
+                        })
+                    )
+                    .reverse();
+
+
+            sorted.forEach(
+                item => {
+
+
+                    const lead =
+                        item.lead;
+
+
+                    const index =
+                        item.originalIndex;
+
+
+                    const status =
+                        lead.status ||
+                        "New";
+
+
+                    const row =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    row.innerHTML = `
+
+                        <td>
+
+                            <span class="reference">
+
+                                ${escapeHTML(
+                                    lead.reference ||
+                                    generateReference(
+                                        index
+                                    )
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="client-cell">
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        lead.fullName ||
+                                        lead.name ||
+                                        "Unnamed Client"
+                                    )}
+
+                                </strong>
+
+
+                                <small>
+
+                                    ${escapeHTML(
+                                        lead.email ||
+                                        lead.phone ||
+                                        "No contact details"
+                                    )}
+
+                                </small>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="service-badge">
+
+                                ${escapeHTML(
+                                    lead.service ||
+                                    "General Enquiry"
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHTML(
+                                lead.projectType ||
+                                "Not specified"
+                            )}
+
+                            <br>
+
+                            <small style="color:#909790;font-size:0.65rem;">
+
+                                ${escapeHTML(
+                                    lead.location ||
+                                    "Location not specified"
+                                )}
+
+                            </small>
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHTML(
+                                lead.date ||
+                                formatDate(
+                                    lead.createdAt
+                                )
+                            )}
+
+                        </td>
+
+
+                        <td>
+
+
+                            <select
+                                class="status-select ${getStatusClass(status)}"
+                                data-index="${index}">
+
+
+                                <option
+                                    value="New"
+                                    ${
+                                        status ===
+                                        "New"
+                                            ? "selected"
+                                            : ""
+                                    }>
+
+                                    New
+
+                                </option>
+
+
+                                <option
+                                    value="Contacted"
+                                    ${
+                                        status ===
+                                        "Contacted"
+                                            ? "selected"
+                                            : ""
+                                    }>
+
+                                    Contacted
+
+                                </option>
+
+
+                                <option
+                                    value="Quoted"
+                                    ${
+                                        status ===
+                                        "Quoted"
+                                            ? "selected"
+                                            : ""
+                                    }>
+
+                                    Quoted
+
+                                </option>
+
+
+                                <option
+                                    value="Won"
+                                    ${
+                                        status ===
+                                        "Won"
+                                            ? "selected"
+                                            : ""
+                                    }>
+
+                                    Won
+
+                                </option>
+
+
+                                <option
+                                    value="Lost"
+                                    ${
+                                        status ===
+                                        "Lost"
+                                            ? "selected"
+                                            : ""
+                                    }>
+
+                                    Lost
+
+                                </option>
+
+
+                            </select>
+
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="row-actions">
+
+
+                                <button
+                                    type="button"
+                                    class="row-action view-action"
+                                    title="View Lead"
+                                    data-action="view"
+                                    data-index="${index}">
+
+                                    👁
+
+                                </button>
+
+
+                                ${
+                                    lead.phone
+
+                                        ?
+
+                                    `
+
+                                    <button
+                                        type="button"
+                                        class="row-action whatsapp-action"
+                                        title="WhatsApp"
+                                        data-action="whatsapp"
+                                        data-index="${index}">
+
+                                        W
+
+                                    </button>
+
+                                    `
+
+                                        :
+
+                                    ""
+
+                                }
+
+
+                                <button
+                                    type="button"
+                                    class="row-action delete-action"
+                                    title="Delete Lead"
+                                    data-action="delete"
+                                    data-index="${index}">
+
+                                    ×
+
+                                </button>
+
+
+                            </div>
+
+                        </td>
+
+                    `;
+
+
+                    tableBody.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           DATE FORMAT
+        ===================================================== */
+
+        function formatDate(
+            value
+        ) {
+
+            if (!value) {
+
+                return "N/A";
+
+            }
+
+
+            const date =
+                new Date(
+                    value
+                );
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return String(
+                    value
+                );
+
+            }
+
+
+            return date.toLocaleDateString(
+                "en-GB",
+                {
+                    day:
+                        "2-digit",
+
+                    month:
+                        "short",
+
+                    year:
+                        "numeric"
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           REFERENCE
+        ===================================================== */
+
+        function generateReference(
+            index
+        ) {
+
+            return (
+                "ECO-" +
+                String(
+                    index + 1
+                )
+                .padStart(
+                    4,
+                    "0"
+                )
+            );
+
+        }
+
+
+        /* =====================================================
+           STATUS UPDATE
+        ===================================================== */
+
+        tableBody.addEventListener(
+            "change",
+            function (event) {
+
+
+                if (
+                    !event.target.classList.contains(
+                        "status-select"
+                    )
+                ) {
+
+                    return;
+
+                }
+
+
+                const index =
+                    Number(
+                        event.target.dataset.index
+                    );
+
+
+                const newStatus =
+                    event.target.value;
+
+
+                const leads =
+                    getLeads();
+
+
+                if (
+                    !leads[index]
+                ) {
+
+                    return;
+
+                }
+
+
+                leads[index].status =
+                    newStatus;
+
+
+                leads[index].updatedAt =
+                    new Date().toISOString();
+
+
+                saveLeads(
+                    leads
+                );
+
+
+                renderLeads();
+
+
+                showToast(
+                    `Lead status changed to ${newStatus}.`
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           TABLE ACTIONS
+        ===================================================== */
+
+        tableBody.addEventListener(
+            "click",
+            function (event) {
+
+
+                const button =
+                    event.target.closest(
+                        "[data-action]"
+                    );
+
+
+                if (!button) {
+
+                    return;
+
+                }
+
+
+                const index =
+                    Number(
+                        button.dataset.index
+                    );
+
+
+                const action =
+                    button.dataset.action;
+
+
+                if (
+                    action ===
+                    "view"
+                ) {
+
+                    openLead(
+                        index
+                    );
+
+                }
+
+
+                if (
+                    action ===
+                    "delete"
+                ) {
+
+                    deleteLead(
+                        index
+                    );
+
+                }
+
+
+                if (
+                    action ===
+                    "whatsapp"
+                ) {
+
+                    openWhatsApp(
+                        index
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           OPEN LEAD
+        ===================================================== */
+
+        function openLead(
+            index
+        ) {
+
+
+            const leads =
+                getLeads();
+
+
+            const lead =
+                leads[index];
+
+
+            if (!lead) {
+
+                return;
+
+            }
+
+
+            const phone =
+                String(
+                    lead.phone ||
+                    ""
+                )
+                .replace(
+                    /[^0-9]/g,
+                    ""
+                );
+
+
+            const whatsappText =
+
+`Hello ${lead.fullName || lead.name || ""},
+
+This is Ecovus regarding your project enquiry.
+
+Reference: ${lead.reference || generateReference(index)}
+
+We have received your enquiry and would like to discuss your project with you.
+
+Kind regards,
+Ecovus`;
+
+
+            const whatsappURL =
+                phone
+
+                    ?
+
+                `https://wa.me/${phone}?text=${encodeURIComponent(
+                    whatsappText
+                )}`
+
+                    :
+
+                "#";
+
+
+            const emailURL =
+                lead.email
+
+                    ?
+
+                `mailto:${encodeURIComponent(
+                    lead.email
+                )}?subject=${encodeURIComponent(
+                    "Ecovus Project Enquiry " +
+                    (
+                        lead.reference ||
+                        generateReference(index)
+                    )
+                )}`
+
+                    :
+
+                "#";
+
+
+            const phoneURL =
+                phone
+
+                    ?
+
+                `tel:${phone}`
+
+                    :
+
+                "#";
+
+
+            const notes =
+                lead.notes ||
+                "";
+
+
+            modalContent.innerHTML = `
+
+                <div class="detail-grid">
+
+
+                    <div class="detail">
+
+                        <label>
+                            Reference
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.reference ||
+                                generateReference(index)
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Status
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.status ||
+                                "New"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Client Name
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.fullName ||
+                                lead.name ||
+                                "Not provided"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Company
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.company ||
+                                "Not provided"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Email
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.email ||
+                                "Not provided"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Phone / WhatsApp
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.phone ||
+                                "Not provided"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Service
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.service ||
+                                "Not specified"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Project Type
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.projectType ||
+                                "Not specified"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Location
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.location ||
+                                "Not provided"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Budget
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.budget ||
+                                "Not specified"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Timeline
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.timeline ||
+                                "Not specified"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <label>
+                            Preferred Contact
+                        </label>
+
+                        <strong>
+                            ${escapeHTML(
+                                lead.contactMethod ||
+                                "Not specified"
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail full">
+
+                        <label>
+                            Project Description
+                        </label>
+
+                        <div class="description">
+
+                            ${escapeHTML(
+                                lead.description ||
+                                "No project description provided."
+                            )}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="modal-actions">
+
+
+                    ${
+                        phone
+
+                            ?
+
+                        `
+
+                        <a
+                            href="${whatsappURL}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="modal-btn modal-whatsapp">
+
+                            WhatsApp Client
+
+                        </a>
+
+                        `
+
+                            :
+
+                        ""
+
+                    }
+
+
+                    ${
+                        lead.email
+
+                            ?
+
+                        `
+
+                        <a
+                            href="${emailURL}"
+                            class="modal-btn modal-email">
+
+                            Send Email
+
+                        </a>
+
+                        `
+
+                            :
+
+                        ""
+
+                    }
+
+
+                    ${
+                        phone
+
+                            ?
+
+                        `
+
+                        <a
+                            href="${phoneURL}"
+                            class="modal-btn modal-phone">
+
+                            Call Client
+
+                        </a>
+
+                        `
+
+                            :
+
+                        ""
+
+                    }
+
+
+                </div>
+
+
+                <div class="notes-section">
+
+
+                    <h3>
+                        Internal Lead Notes
+                    </h3>
+
+
+                    <textarea
+                        id="leadNotes"
+                        placeholder="Add internal notes about this client or project...">${escapeHTML(notes)}</textarea>
+
+
+                    <button
+                        type="button"
+                        class="save-note-btn"
+                        id="saveNoteButton"
+                        data-index="${index}">
+
+                        Save Notes
+
+                    </button>
+
+
+                </div>
+
+            `;
+
+
+            leadModal.classList.add(
+                "active"
+            );
+
+
+            document.body.style.overflow =
+                "hidden";
+
+
+            const saveNoteButton =
+                document.getElementById(
+                    "saveNoteButton"
+                );
+
+
+            saveNoteButton.addEventListener(
+                "click",
+                function () {
+
+
+                    const notesInput =
+                        document.getElementById(
+                            "leadNotes"
+                        );
+
+
+                    const currentLeads =
+                        getLeads();
+
+
+                    if (
+                        !currentLeads[index]
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    currentLeads[index].notes =
+                        notesInput.value.trim();
+
+
+                    currentLeads[index].updatedAt =
+                        new Date().toISOString();
+
+
+                    saveLeads(
+                        currentLeads
+                    );
+
+
+                    showToast(
+                        "Lead notes saved."
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           WHATSAPP
+        ===================================================== */
+
+        function openWhatsApp(
+            index
+        ) {
+
+
+            const leads =
+                getLeads();
+
+
+            const lead =
+                leads[index];
+
+
+            if (
+                !lead ||
+                !lead.phone
+            ) {
+
+                showToast(
+                    "This lead does not have a phone number."
+                );
+
+                return;
+
+            }
+
+
+            const phone =
+                String(
+                    lead.phone
+                )
+                .replace(
+                    /[^0-9]/g,
+                    ""
+                );
+
+
+            const message =
+
+`Hello ${lead.fullName || lead.name || ""},
+
+This is Ecovus regarding your project enquiry.
+
+Reference: ${lead.reference || generateReference(index)}
+
+We have received your enquiry and would like to discuss your project further.
+
+Kind regards,
+Ecovus`;
+
+
+            window.open(
+
+                `https://wa.me/${phone}?text=${encodeURIComponent(
+                    message
+                )}`,
+
+                "_blank"
+
+            );
+
+        }
+
+
+        /* =====================================================
+           DELETE LEAD
+        ===================================================== */
+
+        function deleteLead(
+            index
+        ) {
+
+
+            const leads =
+                getLeads();
+
+
+            const lead =
+                leads[index];
+
+
+            if (!lead) {
+
+                return;
+
+            }
+
+
+            const reference =
+                lead.reference ||
+                generateReference(
+                    index
+                );
+
+
+            const confirmed =
+                window.confirm(
+
+                    `Delete ${reference}? This action cannot be undone.`
+
+                );
+
+
+            if (!confirmed) {
+
+                return;
+
+            }
+
+
+            leads.splice(
+                index,
+                1
+            );
+
+
+            saveLeads(
+                leads
+            );
+
+
+            renderLeads();
+
+
+            showToast(
+                "Lead deleted successfully."
+            );
+
+        }
+
+
+        /* =====================================================
+           FILTER EVENTS
+        ===================================================== */
+
+        searchInput.addEventListener(
+            "input",
+            renderLeads
+        );
+
+
+        serviceFilter.addEventListener(
+            "change",
+            renderLeads
+        );
+
+
+        statusFilter.addEventListener(
+            "change",
+            renderLeads
+        );
+
+
+        dateFilter.addEventListener(
+            "change",
+            renderLeads
+        );
+
+
+        resetFilters.addEventListener(
+            "click",
+            function () {
+
+
+                searchInput.value =
+                    "";
+
+
+                serviceFilter.value =
+                    "";
+
+
+                statusFilter.value =
+                    "";
+
+
+                dateFilter.value =
+                    "";
+
+
+                renderLeads();
+
+
+                showToast(
+                    "Filters reset."
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           EXPORT CSV
+        ===================================================== */
+
+        exportCSV.addEventListener(
+            "click",
+            function () {
+
+
+                const leads =
+                    getFilteredLeads();
+
+
+                if (
+                    leads.length ===
+                    0
+                ) {
+
+                    showToast(
+                        "There are no leads to export."
+                    );
+
+                    return;
+
+                }
+
+
+                const headers = [
+
+                    "Reference",
+
+                    "Status",
+
+                    "Date",
+
+                    "Time",
+
+                    "Full Name",
+
+                    "Company",
+
+                    "Email",
+
+                    "Phone",
+
+                    "Location",
+
+                    "Service",
+
+                    "Project Type",
+
+                    "Budget",
+
+                    "Timeline",
+
+                    "Preferred Contact",
+
+                    "Description",
+
+                    "Notes"
+
+                ];
+
+
+                function csvEscape(
+                    value
+                ) {
+
+                    return `"${String(
+                        value ?? ""
+                    )
+                    .replace(
+                        /"/g,
+                        '""'
+                    )}"`;
+
+                }
+
+
+                const rows =
+                    leads.map(
+                        (lead, index) => [
+
+                            lead.reference ||
+                            generateReference(
+                                index
+                            ),
+
+                            lead.status ||
+                            "New",
+
+                            lead.date ||
+                            "",
+
+                            lead.time ||
+                            "",
+
+                            lead.fullName ||
+                            lead.name ||
+                            "",
+
+                            lead.company ||
+                            "",
+
+                            lead.email ||
+                            "",
+
+                            lead.phone ||
+                            "",
+
+                            lead.location ||
+                            "",
+
+                            lead.service ||
+                            "",
+
+                            lead.projectType ||
+                            "",
+
+                            lead.budget ||
+                            "",
+
+                            lead.timeline ||
+                            "",
+
+                            lead.contactMethod ||
+                            "",
+
+                            lead.description ||
+                            "",
+
+                            lead.notes ||
+                            ""
+
+                        ]
+                    );
+
+
+                const csv = [
+
+                    headers,
+
+                    ...rows
+
+                ]
+                .map(
+                    row =>
+
+                        row
+                            .map(
+                                csvEscape
+                            )
+                            .join(",")
+
+                )
+                .join("\n");
+
+
+                const blob =
+                    new Blob(
+                        [csv],
+                        {
+                            type:
+                                "text/csv;charset=utf-8;"
+                        }
+                    );
+
+
+                const url =
+                    URL.createObjectURL(
+                        blob
+                    );
+
+
+                const link =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                const today =
+                    new Date()
+                        .toISOString()
+                        .slice(
+                            0,
+                            10
+                        );
+
+
+                link.href =
+                    url;
+
+
+                link.download =
+                    `ecovus-leads-${today}.csv`;
+
+
+                document.body.appendChild(
+                    link
+                );
+
+
+                link.click();
+
+
+                document.body.removeChild(
+                    link
+                );
+
+
+                URL.revokeObjectURL(
+                    url
+                );
+
+
+                showToast(
+                    "CSV export downloaded."
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           CLOSE MODAL
+        ===================================================== */
+
+        closeModal.addEventListener(
+            "click",
+            closeModalWindow
+        );
+
+
+        leadModal.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    leadModal
+                ) {
+
+                    closeModalWindow();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key ===
+                    "Escape"
+                ) {
+
+                    closeModalWindow();
+
+                }
+
+            }
+        );
+
+
+        function closeModalWindow() {
+
+            leadModal.classList.remove(
+                "active"
+            );
+
+
+            document.body.style.overflow =
+                "";
+
+        }
+
+
+        /* =====================================================
+           MOBILE SIDEBAR
+        ===================================================== */
+
+        mobileMenu.addEventListener(
+            "click",
+            function () {
+
+                sidebar.classList.add(
+                    "active"
+                );
+
+
+                sidebarOverlay.classList.add(
+                    "active"
+                );
+
+            }
+        );
+
+
+        sidebarOverlay.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "active"
+            );
+
+
+            sidebarOverlay.classList.remove(
+                "active"
+            );
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR NAV
+        ===================================================== */
+
+        document
+            .querySelectorAll(
+                ".sidebar-nav a"
+            )
+            .forEach(
+                link => {
+
+                    link.addEventListener(
+                        "click",
+                        closeSidebar
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           LOGOUT
+        ===================================================== */
+
+        function logout() {
+
+
+            const confirmed =
+                window.confirm(
+                    "Are you sure you want to log out?"
+                );
+
+
+            if (!confirmed) {
+
+                return;
+
+            }
+
+
+            sessionStorage.removeItem(
+                "ecovusAdminAuthenticated"
+            );
+
+
+            window.location.replace(
+                "admin-login.html"
+            );
+
+        }
+
+
+        sidebarLogout.addEventListener(
+            "click",
+            logout
+        );
+
+
+        /* =====================================================
+           NEW LEAD
+        ===================================================== */
+
+        newLeadButton.addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "quote.html";
+
+            }
+        );
+
+
+        /* =====================================================
+           INITIALIZE
+        ===================================================== */
+
+        renderLeads();
+
+
+        /* =====================================================
+           REFRESH IF STORAGE CHANGES
+        ===================================================== */
+
+        window.addEventListener(
+            "storage",
+            function (event) {
+
+                if (
+                    event.key ===
+                    "ecovusEnquiries"
+                ) {
+
+                    renderLeads();
+
+                }
+
+            }
+        );
+
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
